@@ -11,10 +11,12 @@ export const stageClasses: Record<FulfillmentStatus, string> = {
   collected: 'bg-green-500 text-black-900',
 }
 
-export default function StageBadge({ stage }: Readonly<{ stage: FulfillmentStatus }>) {
+// `large` makes a bigger badge (used at the top of the order details page).
+export default function StageBadge({ stage, large = false }: Readonly<{ stage: FulfillmentStatus; large?: boolean }>) {
+  const size = large ? 'px-4 py-1.5 text-sm' : 'px-3 py-1 text-xs'
   return (
     <span
-      className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] ${stageClasses[stage]}`}
+      className={`inline-block whitespace-nowrap rounded-full font-bold uppercase tracking-[0.08em] ${size} ${stageClasses[stage]}`}
     >
       {fulfillmentLabels[stage]}
     </span>

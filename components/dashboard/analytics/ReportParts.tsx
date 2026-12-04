@@ -13,7 +13,7 @@ export function ReportHeader({
   return (
     <div className="flex flex-col items-start gap-4 text-left">
       {/* On large screens the title shows in the header bar, so it's only kept here for screen readers. */}
-      <h1 className="font-teko text-4xl uppercase leading-none tracking-[0.03em] sm:text-5xl lg:sr-only">{title}</h1>
+      <h1 className="font-oswald text-3xl uppercase leading-none tracking-[0.03em] sm:text-4xl lg:sr-only">{title}</h1>
       <nav aria-label="Date range" className="flex gap-1 rounded-full border border-black-900/25 bg-white p-1">
         {(Object.keys(reportRanges) as ReportRangeKey[]).map((key) => (
           <Link

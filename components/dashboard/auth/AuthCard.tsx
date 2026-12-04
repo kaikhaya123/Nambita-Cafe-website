@@ -16,7 +16,7 @@ export function AuthCard({
   onSubmit,
 }: Readonly<{ title: string; children: React.ReactNode; onSubmit: (event: React.FormEvent) => void }>) {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center px-4 py-10 font-montserrat">
       <form
         onSubmit={onSubmit}
         className="w-full max-w-sm rounded-2xl border border-black-900 bg-white p-8 shadow-[6px_6px_0_#111]"
@@ -24,7 +24,7 @@ export function AuthCard({
         <div className="flex justify-center">
           <Image src="/logo/NAMBITA Logo/NambitaL2.png" alt="Nambita Cafe" width={120} height={60} className="h-auto w-28" />
         </div>
-        <h1 className="mt-6 text-center font-teko text-3xl uppercase tracking-[0.03em]">{title}</h1>
+        <h1 className="mt-6 text-center font-oswald text-2xl uppercase tracking-[0.03em]">{title}</h1>
         {children}
       </form>
     </main>

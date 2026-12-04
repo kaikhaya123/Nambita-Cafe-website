@@ -5,7 +5,7 @@
 // website. Don't add trial or "personal use" fonts: the live cafe site is commercial use.
 
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, DM_Sans, Kaushan_Script, Manrope, Teko } from 'next/font/google'
+import { Cormorant_Garamond, DM_Sans, Kaushan_Script, Manrope, Montserrat, Oswald, Teko } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import GoogleAnalytics from '@/components/layout/GoogleAnalytics'
@@ -44,6 +44,22 @@ const teko = Teko({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
   variable: '--font-teko',
+  display: 'swap',
+})
+
+// Montserrat: the text font of the staff dashboard (use the `font-montserrat` class).
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-montserrat',
+  display: 'swap',
+})
+
+// Oswald: the titles on the staff dashboard; pairs with Montserrat (use the `font-oswald` class).
+const oswald = Oswald({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-oswald',
   display: 'swap',
 })
 
@@ -93,7 +109,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" suppressHydrationWarning className={`${manrope.variable} ${ncSerif.variable} ${brushScript.variable} ${dmSans.variable} ${teko.variable}`}>
+    <html lang="en-ZA" suppressHydrationWarning className={`${manrope.variable} ${ncSerif.variable} ${brushScript.variable} ${dmSans.variable} ${teko.variable} ${montserrat.variable} ${oswald.variable}`}>
       <body className="font-sans antialiased" suppressHydrationWarning>
         {/* Tells Google and Bing about the business and each branch (built in lib/seo.ts). */}
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteStructuredData())} />

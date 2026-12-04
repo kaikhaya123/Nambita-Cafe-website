@@ -1,6 +1,6 @@
 'use client'
 
-// The daily operations checklist on /dashboard/checklist: tick off duties, write notes and initials,
+// The daily operations checklist on /dashboard/checklist: tick off duties
 // and add photos of the clean cafe at opening and closing.
 // Ticks are saved in this device's browser (one checklist per branch per day), so a refresh keeps them.
 // Photos are saved in Supabase (see lib/use-checklist-photos.ts), so they can be seen on any device.
@@ -17,9 +17,6 @@ const STORAGE_PREFIX = 'nambita-checklist'
 interface SavedChecklist {
   staffOnDuty: string
   done: string[]
-  notes: string
-  staffInitials: string
-  managerInitials: string
 }
 
 interface Props {
@@ -53,7 +50,7 @@ export default function DailyChecklist({ today, staffName }: Readonly<Props>) {
 
 function ChecklistDay({ storeKey, today, staffName, branchId }: Readonly<Props & { storeKey: string; branchId: string }>) {
   const [saved, setSaved] = useState(() =>
-    readDaily<SavedChecklist>(storeKey, { staffOnDuty: staffName, done: [], notes: '', staffInitials: '', managerInitials: '' })
+    readDaily<SavedChecklist>(storeKey, { staffOnDuty: staffName, done: [] })
   )
   const sections = checklistForDay(dayOfWeek(today))
   // The clean-cafe photos are saved in Supabase, so everyone sees the same photos on any device.
@@ -120,7 +117,7 @@ function ChecklistDay({ storeKey, today, staffName, branchId }: Readonly<Props &
           return (
             <section key={section.id} className="flex flex-col overflow-hidden border border-black-900/20 bg-white">
               <div className="flex items-center justify-between gap-3 bg-black-900 px-5 py-3 text-white">
-                <h2 className="font-teko text-2xl uppercase leading-none tracking-[0.04em]">{section.title}</h2>
+                <h2 className="font-oswald text-xl uppercase leading-none tracking-[0.04em]">{section.title}</h2>
                 <span className="text-xs font-bold">
                   {sectionDone}/{section.items.length}
                 </span>
@@ -159,49 +156,6 @@ function ChecklistDay({ storeKey, today, staffName, branchId }: Readonly<Props &
             </section>
           )
         })}
-      </div>
-
-      <div className="space-y-4 rounded-2xl border border-black-900/20 bg-white p-5 sm:p-6">
-        <div>
-          <label htmlFor="checklist-notes" className="text-xs font-bold uppercase tracking-[0.08em] text-black-900/80">
-            Notes / stock shortages
-          </label>
-          <textarea
-            id="checklist-notes"
-            value={saved.notes}
-            onChange={(event) => update({ notes: event.target.value })}
-            rows={4}
-            maxLength={2000}
-            className={inputClass}
-          />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="checklist-staff-initials" className="text-xs font-bold uppercase tracking-[0.08em] text-black-900/80">
-              Staff initials
-            </label>
-            <input
-              id="checklist-staff-initials"
-              value={saved.staffInitials}
-              onChange={(event) => update({ staffInitials: event.target.value })}
-              maxLength={10}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="checklist-manager-initials" className="text-xs font-bold uppercase tracking-[0.08em] text-black-900/80">
-              Manager initials
-            </label>
-            <input
-              id="checklist-manager-initials"
-              value={saved.managerInitials}
-              onChange={(event) => update({ managerInitials: event.target.value })}
-              maxLength={10}
-              className={inputClass}
-            />
-          </div>
-        </div>
-        <p className="text-xs text-black-900/80">Saved automatically on this device. A new checklist starts each day.</p>
       </div>
     </div>
   )

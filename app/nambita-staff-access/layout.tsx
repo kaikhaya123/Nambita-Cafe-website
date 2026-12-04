@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function StaffAccessLayout({ children }: { readonly children: React.ReactNode }) {
-  return <div className="min-h-screen bg-brand-offwhite font-dm-sans text-black-900">{children}</div>
+  return <div className="min-h-screen bg-brand-offwhite font-montserrat text-black-900">{children}</div>
 }

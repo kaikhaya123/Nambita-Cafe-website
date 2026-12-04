@@ -69,6 +69,17 @@
   p {
     font-family: var(--font-dm-sans), system-ui, sans-serif;
   }
+
+  /* Staff dashboard (inside a .font-montserrat wrapper): paragraphs use Montserrat like the rest of
+     the text, and headings without their own font class use Oswald. :where() keeps these rules weak,
+     so a font class on the element itself (e.g. font-oswald) still wins. Public pages are unaffected. */
+  :where(.font-montserrat) p {
+    font-family: inherit;
+  }
+
+  :where(.font-montserrat) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-oswald), sans-serif;
+  }
 }
 
 @layer components {

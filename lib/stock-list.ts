@@ -5,14 +5,21 @@ export interface StockGroup {
   id: string
   title: string
   items: { id: string; name: string }[]
+  /** Groups that share a section (e.g. "Drinks") sit together under one big heading in the table. */
+  section?: string
+}
+
+/** A group's full name, e.g. "Drinks: Smoothie" (or just "Wings" when it has no section). */
+export function fullGroupTitle(group: StockGroup) {
+  return group.section ? `${group.section}: ${group.title}` : group.title
 }
 
 /** An item counts as "low stock" when its Quantity is this number or lower. */
 export const LOW_STOCK_AT = 2
 
 // Builds a group from plain names; each item's id is made from its name ("Chip seasoning" → "chip-seasoning").
-function group(id: string, title: string, names: string[]): StockGroup {
-  return { id, title, items: names.map((name) => ({ id: name.toLowerCase().replace(/\s+/g, '-'), name })) }
+function group(id: string, title: string, names: string[], section?: string): StockGroup {
+  return { id, title, section, items: names.map((name) => ({ id: name.toLowerCase().replace(/\s+/g, '-'), name })) }
 }
 
 export const stockList: StockGroup[] = [
@@ -35,8 +42,9 @@ export const stockList: StockGroup[] = [
     'Honey',
     'Chilli flakes',
   ]),
-  group('smoothie', 'Drinks: Smoothie', ['Berries', 'Vanilla yoghurt', 'Sugar', 'Banana', 'Ice', 'Cups', 'Lids']),
-  group('iced-coffee', 'Drinks: Iced coffee', [
+  // The four drink groups share the "Drinks" section: one big DRINKS heading in the table.
+  group('smoothie', 'Smoothie', ['Berries', 'Vanilla yoghurt', 'Sugar', 'Banana', 'Ice', 'Cups', 'Lids'], 'Drinks'),
+  group('iced-coffee', 'Iced coffee', [
     'Coffee',
     'Ice',
     'Milk',
@@ -46,9 +54,9 @@ export const stockList: StockGroup[] = [
     'Lids',
     'Straws',
     'Cookie',
-  ]),
-  group('hot-coffee', 'Drinks: Hot coffee', ['Coffee', 'Sugar', 'Milk', 'Lids', 'Cups']),
-  group('cold-drinks', 'Drinks: Cold drinks', ['Still water', 'Coke']),
+  ], 'Drinks'),
+  group('hot-coffee', 'Hot coffee', ['Coffee', 'Sugar', 'Milk', 'Lids', 'Cups'], 'Drinks'),
+  group('cold-drinks', 'Cold drinks', ['Still water', 'Coke'], 'Drinks'),
   group('sauces', 'Sauces', ['BBQ sauce', 'Tomato sauce', 'Chilli sauce']),
   group('extras', 'Extras', ['Serviettes', 'Paper towel']),
   group('snacks', 'Snacks', ['Simba', 'Lays', 'Fritos', 'Doritos']),

@@ -23,7 +23,7 @@ export default async function TeamPage() {
   return (
     <DashboardShell role={session.role} staffName={session.name} persistentNav title="Team">
       <main className="w-full space-y-6 px-4 py-8 sm:px-6">
-        <h1 className="text-center font-teko text-4xl uppercase leading-none tracking-[0.03em] sm:text-5xl lg:sr-only">
+        <h1 className="text-center font-oswald text-3xl uppercase leading-none tracking-[0.03em] sm:text-4xl lg:sr-only">
           Team
         </h1>
         {accounts ? <TeamManager initialAccounts={accounts} currentAccountId={session.accountId} /> : <ReportError />}

@@ -195,7 +195,9 @@ export default function OrdersBoard({ role, staffName }: Readonly<Props>) {
         </button>
       )}
 
-      <main className="grid flex-1 grid-cols-1 lg:grid-cols-3">
+      {/* Three columns side by side on every screen, like on a computer. On phones each column is narrow,
+          so the titles, text, padding and buttons are smaller there (the sm: sizes are for tablets and up). */}
+      <main className="grid flex-1 grid-cols-3">
         {columns.map((column) => {
           const columnOrders = byStatus[column.status]
           // Preparing is fully black; New Orders and Ready for Collection are fully Nambita yellow.
@@ -207,22 +209,22 @@ export default function OrdersBoard({ role, staffName }: Readonly<Props>) {
               className={`flex min-w-0 flex-col ${isDark ? 'bg-black-900 text-white' : 'bg-brand-yellow text-black-900'}`}
             >
               <div
-                className={`flex h-16 items-center justify-center px-4 ${
+                className={`flex min-h-12 items-center justify-center px-1.5 py-2 sm:h-16 sm:px-4 ${
                   isDark ? 'bg-black-900 text-white' : 'bg-brand-yellow text-black-900'
                 }`}
               >
                 <h2
                   id={`col-${column.status}`}
-                  className="mr-[-0.06em] translate-y-[0.07em] truncate text-center font-teko text-2xl uppercase leading-none tracking-[0.06em] xl:text-3xl"
+                  className="mr-[-0.06em] text-center font-oswald text-sm uppercase leading-tight tracking-[0.04em] sm:truncate sm:text-xl sm:leading-none sm:tracking-[0.06em] xl:text-2xl"
                 >
                   {column.title}
                 </h2>
               </div>
 
-              <div className="flex flex-1 flex-col p-4 sm:p-6">
+              <div className="flex flex-1 flex-col p-2 sm:p-6">
                 {!isLoaded && (
                   <p
-                    className={`flex min-h-40 flex-1 items-center justify-center p-6 text-center text-sm ${
+                    className={`flex min-h-40 flex-1 items-center justify-center p-2 text-center text-xs sm:p-6 sm:text-sm ${
                       isDark ? 'text-white/80' : 'text-black-900/80'
                     }`}
                   >
@@ -230,17 +232,17 @@ export default function OrdersBoard({ role, staffName }: Readonly<Props>) {
                   </p>
                 )}
                 {isLoaded && columnOrders.length === 0 && (
-                  <div className="flex min-h-56 flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
+                  <div className="flex min-h-40 flex-1 flex-col items-center justify-center gap-2 p-2 text-center sm:min-h-56 sm:gap-4 sm:p-6">
                     <Image
                       src={column.emptyIcon}
                       alt=""
                       width={512}
                       height={512}
-                      className={`h-24 w-24 object-contain lg:h-28 lg:w-28 xl:h-32 xl:w-32 ${
+                      className={`h-12 w-12 object-contain sm:h-24 sm:w-24 lg:h-28 lg:w-28 xl:h-32 xl:w-32 ${
                         isDark ? 'opacity-40 invert' : 'opacity-25'
                       }`}
                     />
-                    <p className={`text-base ${isDark ? 'text-white/80' : 'text-black-900/80'}`}>No orders here</p>
+                    <p className={`text-xs sm:text-base ${isDark ? 'text-white/80' : 'text-black-900/80'}`}>No orders here</p>
                   </div>
                 )}
                 {columnOrders.map((order) => (
@@ -317,7 +319,7 @@ function OrderCard({
 
   return (
     <article
-      className={`flex flex-col gap-3 border-b py-5 first:pt-0 last:border-b-0 last:pb-0 ${theme.divider} ${
+      className={`flex flex-col gap-2 border-b py-3 first:pt-0 sm:gap-3 sm:py-5 last:border-b-0 last:pb-0 ${theme.divider} ${
         isBusy ? 'opacity-60' : ''
       }`}
     >
@@ -326,7 +328,7 @@ function OrderCard({
           {/* Tap the number to see the full order (customer, phone, timeline) on its details page. */}
           <Link
             href={`/dashboard/history/${order.order_number}`}
-            className="font-teko text-4xl uppercase leading-none tracking-[0.04em] underline-offset-4 hover:underline"
+            className="font-oswald text-base uppercase leading-none tracking-[0.04em] underline-offset-4 hover:underline sm:text-3xl"
             title="See order details"
           >
             Order No. {ticket}
@@ -339,7 +341,7 @@ function OrderCard({
         </div>
       </div>
 
-      <dl className="space-y-2 text-sm">
+      <dl className="space-y-1.5 break-words text-[11px] leading-snug sm:space-y-2 sm:text-sm">
         <div>
           <dt className={`font-bold ${theme.label}`}>Customer details:</dt>
           <dd className="font-bold">
@@ -364,12 +366,12 @@ function OrderCard({
         <OrderDetail label="Branch" labelClass={theme.label}>{branch}</OrderDetail>
       </dl>
 
-      <p className={`text-xs font-bold uppercase tracking-[0.08em] ${isLate ? theme.late : theme.label}`}>
+      <p className={`text-[10px] font-bold uppercase tracking-[0.04em] sm:text-xs sm:tracking-[0.08em] ${isLate ? theme.late : theme.label}`}>
         {waitedMinutes < 1 ? 'Placed just now' : `Waiting ${formatMinutes(waitedMinutes)}`}
       </p>
 
       {order.notes && (
-        <p className={`rounded-lg px-3 py-2 text-sm ${theme.note}`}>
+        <p className={`break-words rounded-lg px-1.5 py-1 text-[11px] sm:px-3 sm:py-2 sm:text-sm ${theme.note}`}>
           <span className="font-bold">Note:</span> {order.notes}
         </p>
       )}
@@ -379,7 +381,7 @@ function OrderCard({
         onClick={onAdvance}
         disabled={isBusy}
         aria-label={`${actionLabel}: order number ${ticket}`}
-        className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-transform active:scale-[0.97] disabled:opacity-40 ${
+        className={`rounded-full px-2 py-2 text-[10px] font-bold uppercase leading-tight tracking-[0.04em] transition-transform sm:px-5 sm:text-xs sm:tracking-[0.08em] active:scale-[0.97] disabled:opacity-40 ${
           // "Collected" is bright green with black text (white on bright green is too faint to read).
           isReady ? 'bg-green-500 text-black-900' : theme.action
         }`}
@@ -393,7 +395,7 @@ function OrderCard({
 // One "Label: value" line on an order card, e.g. "Amount: R85.00".
 function OrderDetail({ label, labelClass, children }: Readonly<{ label: string; labelClass: string; children: React.ReactNode }>) {
   return (
-    <div className="flex gap-1.5">
+    <div className="flex flex-wrap gap-x-1.5">
       <dt className={`font-bold ${labelClass}`}>{label}:</dt>
       <dd className="font-bold">{children}</dd>
     </div>

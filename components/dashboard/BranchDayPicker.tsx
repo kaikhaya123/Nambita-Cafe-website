@@ -53,12 +53,13 @@ function Picker({ today, storagePrefix, children, hideCard = false, title }: Rea
 
   return (
     <div className="space-y-6">
-      {/* Top row: café icon and page title on the left, branch picker on the right, above the date card. */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Top row: café icon and page title on the left, branch picker on the right.
+          On phones they stack with the order swapped: branch picker on top, title underneath. */}
+      <div className="flex flex-col-reverse gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <Image src="/Icons/cafe.png" alt="" aria-hidden width={512} height={512} className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20" />
           {title && (
-            <h1 className="font-teko text-2xl uppercase leading-none tracking-[0.03em] sm:text-3xl">{title}</h1>
+            <h1 className="font-oswald text-xl uppercase leading-none tracking-[0.03em] sm:text-2xl">{title}</h1>
           )}
         </div>
         <div className="flex flex-col gap-1">

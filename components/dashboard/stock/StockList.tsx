@@ -9,7 +9,7 @@ import BranchDayPicker from '@/components/dashboard/BranchDayPicker'
 import { cafeLocationsById } from '@/lib/cafe-locations'
 import { downloadCsv } from '@/lib/csv-download'
 import { DAYS_TO_KEEP, dailyKey, formatLongDate, readDaily, saveDaily, savedDays } from '@/lib/daily-storage'
-import { LOW_STOCK_AT, stockList, type StockGroup } from '@/lib/stock-list'
+import { LOW_STOCK_AT, fullGroupTitle, stockList, type StockGroup } from '@/lib/stock-list'
 
 const STORAGE_PREFIX = 'nambita-stock'
 
@@ -145,7 +145,7 @@ function exportDay(saved: SavedStock, date: string, branchId: string, groups: St
   ]
   for (const { group, item, stock } of itemsOfDay(saved, groups)) {
     rows.push([
-      group.title,
+      fullGroupTitle(group),
       item.name,
       stock.quantity,
       statusBlocks(stock)
@@ -260,54 +260,59 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
   return (
     <div className="space-y-6">
       {/* Add stock item: a new item for the list, with its quantity today. */}
-      <form onSubmit={addItem} className="border border-black-900/60 bg-white p-5 sm:p-6">
-        <h2 className="font-teko text-3xl uppercase leading-none tracking-[0.04em]">Add stock item</h2>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-          <label className="sr-only" htmlFor="new-stock-name">
-            Item name
-          </label>
-          <input
-            id="new-stock-name"
-            value={newName}
-            onChange={(event) => setNewName(event.target.value)}
-            placeholder="Item name"
-            maxLength={60}
-            className="flex-1 rounded-lg border border-black-900/50 bg-white px-4 py-3 text-base outline-none focus:border-black-900 focus:ring-1 focus:ring-black-900"
-          />
-          <label className="sr-only" htmlFor="new-stock-quantity">
-            Quantity
-          </label>
-          <input
-            id="new-stock-quantity"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={newQuantity}
-            onChange={(event) => setNewQuantity(event.target.value)}
-            placeholder="Quantity"
-            className="rounded-lg border border-black-900/50 bg-white px-4 py-3 text-base outline-none focus:border-black-900 focus:ring-1 focus:ring-black-900 sm:w-36"
-          />
-          <button
-            type="submit"
-            className="flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-black-900 hover:bg-brand-caramel"
-          >
-            <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" d="M12 5v14M5 12h14" />
-            </svg>
-            Add item
-          </button>
-        </div>
-        {addError && (
-          <p role="alert" className="mt-3 text-sm font-bold text-red-700">
-            {addError}
-          </p>
-        )}
-      </form>
+      {/* The title sits above the card, outside its border. */}
+      <section aria-labelledby="add-stock-title" className="space-y-3">
+        <h2 id="add-stock-title" className="font-oswald text-2xl uppercase leading-none tracking-[0.04em]">
+          Add stock item
+        </h2>
+        <form onSubmit={addItem} className="border border-black-900/60 bg-white p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <label className="sr-only" htmlFor="new-stock-name">
+              Item name
+            </label>
+            <input
+              id="new-stock-name"
+              value={newName}
+              onChange={(event) => setNewName(event.target.value)}
+              placeholder="Item name"
+              maxLength={60}
+              className="flex-1 rounded-lg border border-black-900/50 bg-white px-4 py-3 text-base outline-none focus:border-black-900 focus:ring-1 focus:ring-black-900"
+            />
+            <label className="sr-only" htmlFor="new-stock-quantity">
+              Quantity
+            </label>
+            <input
+              id="new-stock-quantity"
+              type="number"
+              inputMode="decimal"
+              min={0}
+              step="any"
+              value={newQuantity}
+              onChange={(event) => setNewQuantity(event.target.value)}
+              placeholder="Quantity"
+              className="rounded-lg border border-black-900/50 bg-white px-4 py-3 text-base outline-none focus:border-black-900 focus:ring-1 focus:ring-black-900 sm:w-36"
+            />
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-black-900 hover:bg-brand-caramel"
+            >
+              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" d="M12 5v14M5 12h14" />
+              </svg>
+              Add item
+            </button>
+          </div>
+          {addError && (
+            <p role="alert" className="mt-3 text-sm font-bold text-red-700">
+              {addError}
+            </p>
+          )}
+        </form>
+      </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-3">
         {/* Colour key for the blocks in the "Stock update" column. */}
-        <ul aria-label="Colour key" className="flex flex-wrap items-center justify-start gap-x-6 gap-y-2 text-sm font-bold uppercase tracking-[0.04em]">
+        <ul aria-label="Colour key" className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1 text-xs sm:gap-x-6 sm:text-sm font-bold uppercase tracking-[0.04em]">
           {legend.map((entry) => (
             <li key={entry.kind} className="flex items-center gap-2">
               <span aria-hidden className={`h-4 w-4 rounded-full border border-black-900/60 ${dotStyle[entry.kind]}`} />
@@ -316,16 +321,16 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
           ))}
         </ul>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={toggleHistory}
             aria-expanded={history !== null}
-            className={`flex items-center gap-2 rounded-full border-2 border-black-900 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] ${
+            className={`flex items-center gap-1.5 rounded-lg border border-black-900/40 px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] ${
               history ? 'bg-black-900 text-white' : 'bg-white text-black-900 hover:bg-black-100'
             }`}
           >
-            <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
+            <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2" />
             </svg>
             History
@@ -333,9 +338,9 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
           <button
             type="button"
             onClick={() => exportDay(saved, today, branchId, groups)}
-            className="flex items-center gap-2 rounded-full border-2 border-black-900 bg-black-900 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white hover:bg-black-700"
+            className="flex items-center gap-1.5 rounded-lg border border-black-900 bg-black-900 px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-white hover:bg-black-700"
           >
-            <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
+            <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
             </svg>
             Export
@@ -346,7 +351,7 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
       {/* History: this branch's stock lists from the last week on this device, each one downloadable. */}
       {history && (
         <section className="rounded-2xl border border-black-900/60 bg-white p-5 sm:p-6">
-          <h2 className="font-teko text-3xl uppercase leading-none tracking-[0.04em]">Stock history</h2>
+          <h2 className="font-oswald text-2xl uppercase leading-none tracking-[0.04em]">Stock history</h2>
           <p className="mt-1 text-sm text-black-900/80">
             The last {DAYS_TO_KEEP} days saved on this device for {cafeLocationsById[branchId]?.name ?? branchId}.
           </p>
@@ -402,51 +407,69 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
       <div className="overflow-x-auto border border-black-900/60 bg-white">
         <table className="w-full min-w-[52rem] table-fixed border-collapse text-left">
           <thead>
-            <tr className="divide-x divide-black-900/60 border-b-2 border-black-900/60 text-sm font-bold uppercase tracking-[0.04em] text-black-900">
-              <th scope="col" className="w-[22%] px-5 py-3">
+            {/* Two warm colours, taking turns across the columns: Nambita yellow and orange (the table cells below match). */}
+            <tr className="divide-x divide-black-900/60 border-b-2 border-black-900/60 font-oswald text-base font-semibold uppercase tracking-[0.06em] text-black-900">
+              <th scope="col" className="w-[22%] bg-brand-yellow px-5 py-3">
                 Item
               </th>
-              <th scope="col" className="w-[13%] px-2 py-3 text-center">
+              <th scope="col" className="w-[13%] bg-orange-500 px-2 py-3 text-center">
                 Quantity
               </th>
-              <th scope="col" className="w-[33%] px-2 py-3 text-center">
+              <th scope="col" className="w-[33%] bg-brand-yellow px-2 py-3 text-center">
                 Stock update
               </th>
-              <th scope="col" className="w-[16%] px-2 py-3 text-center">
+              <th scope="col" className="w-[16%] bg-orange-500 px-2 py-3 text-center">
                 Last updated
               </th>
-              <th scope="col" className="w-[16%] px-3 py-3 text-center">
+              <th scope="col" className="w-[16%] bg-brand-yellow px-3 py-3 text-center">
                 Action
               </th>
             </tr>
           </thead>
-          {groups.map((group) => (
+          {groups.map((group, groupIndex) => (
             <tbody key={group.id}>
-              <tr className="bg-black-900 text-white">
+              {/* A section (e.g. Drinks) gets one big black heading, before its first group. */}
+              {group.section && group.section !== groups[groupIndex - 1]?.section && (
+                <tr className="bg-black-900 text-white">
+                  <th
+                    scope="colgroup"
+                    colSpan={5}
+                    className="px-5 py-2 font-oswald text-xl font-medium uppercase leading-none tracking-[0.04em]"
+                  >
+                    {group.section}
+                  </th>
+                </tr>
+              )}
+              {/* Group heading: black, or a smaller grey sub-heading for groups inside a section. */}
+              <tr className={group.section ? 'bg-black-600 text-white' : 'bg-black-900 text-white'}>
                 <th
                   scope="colgroup"
                   colSpan={5}
-                  className="px-5 py-2 font-teko text-2xl font-normal uppercase leading-none tracking-[0.04em]"
+                  className={
+                    group.section
+                      ? 'px-5 py-1.5 font-oswald text-lg font-medium uppercase leading-none tracking-[0.04em]'
+                      : 'px-5 py-2 font-oswald text-xl font-medium uppercase leading-none tracking-[0.04em]'
+                  }
                 >
                   {group.title}
                 </th>
               </tr>
-              {group.items.map((item, index) => {
+              {group.items.map((item) => {
                 const key = `${group.id}/${item.id}`
-                const label = `${item.name} (${group.title})`
+                const label = `${item.name} (${fullGroupTitle(group)})`
                 const stock = itemFor(key)
                 const status = statusBlocks(stock)
                 const isLow = status.length > 0
                 return (
-                  // Striped rows: every other item gets a soft cream fill, so a row is easy to follow across.
+                  // Each cell takes its column's colour (yellow or orange), the same as the column heading.
                   <tr
                     key={key}
-                    className={`divide-x divide-black-900/60 border-t border-black-900/60 ${index % 2 === 1 ? 'bg-brand-cream' : 'bg-white'}`}
+                    className="divide-x divide-black-900/60 border-t border-black-900/60"
                   >
-                    <th scope="row" className="px-5 py-2 font-bold uppercase tracking-[0.04em]">
+                    <th scope="row" className="bg-brand-yellow px-5 py-2 font-montserrat font-bold uppercase tracking-[0.04em]">
                       {item.name}
                     </th>
-                    <td className="px-2 py-2">
+                    <td className="bg-orange-500 px-2 py-2">
                       <input
                         type="number"
                         inputMode="decimal"
@@ -458,15 +481,15 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
                         className={`${numberClass} font-bold ${isLow ? 'border-red-700 text-red-700' : ''}`}
                       />
                     </td>
-                    <td className="px-2 py-2">
+                    <td className="bg-brand-yellow px-2 py-2">
                       {status.length === 0 ? (
-                        <p className="text-center text-black-900/60">–</p>
+                        <p className="text-center text-black-900/80">–</p>
                       ) : (
                         <div className="flex flex-wrap justify-center gap-1.5">
                           {status.map((block) => (
                             <span
                               key={block.kind}
-                              className={`rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-[0.04em] ${blockStyle[block.kind]}`}
+                              className={`rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-[0.04em] ring-1 ring-black-900 ${blockStyle[block.kind]}`}
                             >
                               {block.text}
                             </span>
@@ -474,10 +497,10 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
                         </div>
                       )}
                     </td>
-                    <td className="px-2 py-2 text-center text-sm text-black-900/80">
+                    <td className="bg-orange-500 px-2 py-2 text-center text-sm text-black-900">
                       {stock.updatedAt ? formatTime(stock.updatedAt) : '–'}
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="bg-brand-yellow px-3 py-2">
                       <div className="flex items-center justify-center gap-3">
                         <button
                           type="button"

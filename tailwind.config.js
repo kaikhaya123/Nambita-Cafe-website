@@ -36,6 +36,8 @@ module.exports = {
         // Default body text font (DM Sans). Used by `font-sans` and by any text without its own font class.
         sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
         teko: ['var(--font-teko)', 'sans-serif'],
+        montserrat: ['var(--font-montserrat)', 'sans-serif'],
+        oswald: ['var(--font-oswald)', 'sans-serif'],
       },
     },
   },

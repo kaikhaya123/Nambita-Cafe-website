@@ -18,9 +18,8 @@ export default async function StockPage() {
   return (
     <DashboardShell role={session.role} staffName={session.name} persistentNav title="Stock List">
       <main className="w-full space-y-6 px-4 py-8 sm:px-6">
-        <h1 className="text-center font-teko text-4xl uppercase leading-none tracking-[0.03em] sm:text-5xl lg:sr-only">
-          Stock List
-        </h1>
+        {/* Hidden on every screen size (large screens show the title in the header bar); kept for screen readers. */}
+        <h1 className="sr-only">Stock List</h1>
         <StockList today={todayInSouthAfrica()} />
       </main>
     </DashboardShell>

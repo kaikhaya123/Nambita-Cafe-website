@@ -148,7 +148,7 @@ export default function DashboardShell({
   )
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen font-montserrat">
       {persistentNav && (
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 bg-black-900 lg:block">{nav}</aside>
       )}
@@ -190,7 +190,7 @@ export default function DashboardShell({
                 />
               </Link>
               {persistentNav && title && (
-                <p className="hidden font-teko text-4xl uppercase leading-none tracking-[0.04em] lg:block">{title}</p>
+                <p className="hidden font-oswald text-3xl uppercase leading-none tracking-[0.04em] lg:block">{title}</p>
               )}
             </div>
 

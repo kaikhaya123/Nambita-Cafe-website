@@ -105,7 +105,7 @@ export default function OrderHistoryList({
                     className={`divide-x divide-black-900/60 border-t border-black-900/60 ${index % 2 === 1 ? 'bg-brand-cream' : 'bg-white'}`}
                   >
                     <th scope="row" className="whitespace-nowrap px-4 py-3">
-                      <Link href={href} className="font-teko text-2xl font-normal uppercase leading-none tracking-[0.04em] hover:underline">
+                      <Link href={href} className="font-oswald text-xl font-medium uppercase leading-none tracking-[0.04em] hover:underline">
                         {ticketNumber(row.order_number)}
                       </Link>
                     </th>
