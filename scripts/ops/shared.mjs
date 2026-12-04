@@ -94,8 +94,11 @@ export async function checkDatabase(db) {
     ['orders', 'supabase/orders.sql'],
     ['staff_accounts', 'supabase/migrations/004_staff_accounts.sql'],
     ['rate_limits', 'supabase/migrations/005_rate_limits.sql'],
+    ['checklist_photos', 'supabase/migrations/006_checklist_photos.sql'],
   ]) {
-    const { error } = await db.from(table).select('*', { count: 'exact', head: true })
+    // Asks for 0 rows. (A "count only" request can't be used here: for a missing table it comes back
+    // with no error, so every table would look like it exists.)
+    const { error } = await db.from(table).select('*').limit(0)
     if (!error) ok(`Table "${table}" exists`)
     else if (error.code === '42P01' || error.code === 'PGRST205') warn(`Table "${table}" is missing: run ${sqlFile}`)
     else {

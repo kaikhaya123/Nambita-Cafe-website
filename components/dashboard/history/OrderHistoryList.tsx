@@ -1,10 +1,10 @@
 // Order History page body: search box, the list of paid orders (newest first) and Newer/Older page links.
-// Each row opens that order's details page.
+// One table row per order; tap the order number (or "Open") to see that order's details page.
 
 import Link from 'next/link'
-import StageBadge from '@/components/dashboard/history/StageBadge'
+import { stageClasses } from '@/components/dashboard/history/StageBadge'
 import { formatDateTime, formatRand } from '@/lib/format'
-import { ticketNumber } from '@/lib/orders'
+import { fulfillmentLabels, ticketNumber } from '@/lib/orders'
 import { HISTORY_PAGE_SIZE, type OrderHistoryRow } from '@/lib/order-history'
 
 function pageHref(search: string, page: number) {
@@ -33,7 +33,7 @@ export default function OrderHistoryList({
   return (
     <div className="space-y-5">
       {/* A plain form: submitting it reloads the page with ?q=..., so it works without extra JavaScript. */}
-      <form action="/dashboard/history" className="flex gap-2">
+      <form action="/dashboard/history" className="flex w-full max-w-2xl gap-2">
         <label htmlFor="history-search" className="sr-only">
           Search orders
         </label>
@@ -62,34 +62,94 @@ export default function OrderHistoryList({
         )}
       </div>
 
+      {/* The orders as one table: one row per order, one column per piece of information.
+          Tap the order number (or "Open") to see the order's details. On phones the table scrolls sideways. */}
       {rows.length > 0 && (
-        <ul className="divide-y divide-black-900/20 overflow-hidden rounded-2xl border border-black-900/20 bg-white">
-          {rows.map((row) => (
-            <li key={row.order_number}>
-              <Link
-                href={`/dashboard/history/${row.order_number}`}
-                className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-brand-offwhite sm:grid-cols-[9rem_minmax(0,1fr)_auto_auto] sm:items-center"
-              >
-                <span className="font-teko text-2xl uppercase leading-none tracking-[0.04em]">
-                  Order No. {ticketNumber(row.order_number)}
-                </span>
-                <span className="justify-self-end sm:order-last">
-                  <StageBadge stage={row.fulfillment_status} />
-                </span>
-                <span className="col-span-2 min-w-0 sm:col-span-1">
-                  <span className="block truncate text-sm font-bold">
-                    {row.customer_first_name} {row.customer_last_name}
-                  </span>
-                  <span className="block truncate text-xs text-black-900/80">{itemsSummary(row)}</span>
-                </span>
-                <span className="col-span-2 text-xs text-black-900/80 sm:col-span-1 sm:text-right">
-                  <span className="block font-bold text-black-900">{formatRand(Number(row.total))}</span>
-                  {formatDateTime(row.created_at)} · {row.pickup_location_name.replace('Nambita Cafe ', '')}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto border border-black-900/60 bg-white">
+          <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
+            <thead>
+              <tr className="divide-x divide-black-900/60 border-b-2 border-black-900/60 text-sm font-bold uppercase tracking-[0.04em]">
+                <th scope="col" className="px-4 py-3">
+                  Order No.
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  Customer
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  Items
+                </th>
+                <th scope="col" className="px-4 py-3 text-right">
+                  Total
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  Placed
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  Branch
+                </th>
+                <th scope="col" className="px-4 py-3 text-center">
+                  Stage
+                </th>
+                <th scope="col" className="px-4 py-3 text-center">
+                  <span className="sr-only">Details</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => {
+                const href = `/dashboard/history/${row.order_number}`
+                return (
+                  // Striped rows, like the Stock table: every other row is cream.
+                  <tr
+                    key={row.order_number}
+                    className={`divide-x divide-black-900/60 border-t border-black-900/60 ${index % 2 === 1 ? 'bg-brand-cream' : 'bg-white'}`}
+                  >
+                    <th scope="row" className="whitespace-nowrap px-4 py-3">
+                      <Link href={href} className="font-teko text-2xl font-normal uppercase leading-none tracking-[0.04em] hover:underline">
+                        {ticketNumber(row.order_number)}
+                      </Link>
+                    </th>
+                    <td className="px-4 py-3 font-bold">
+                      {row.customer_first_name} {row.customer_last_name}
+                    </td>
+                    <td className="px-4 py-3">{itemsSummary(row)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-bold">{formatRand(Number(row.total))}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{formatDateTime(row.created_at)}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{row.pickup_location_name.replace('Nambita Cafe ', '')}</td>
+                    {/* The stage fills its whole cell with the stage colour (same colours as the kitchen board). */}
+                    <td
+                      className={`whitespace-nowrap px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.08em] ${stageClasses[row.fulfillment_status]}`}
+                    >
+                      {fulfillmentLabels[row.fulfillment_status]}
+                    </td>
+                    <td className="px-4 py-3 text-center">
+                      <Link
+                        href={href}
+                        aria-label={`Open Order No. ${ticketNumber(row.order_number)}`}
+                        className="group inline-flex items-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-[0.08em]"
+                      >
+                        Open
+                        {/* Arrow in a black circle; it nudges right when the row's link is hovered. */}
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black-900 text-white">
+                          <svg
+                            aria-hidden
+                            viewBox="0 0 24 24"
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2.5}
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                          </svg>
+                        </span>
+                      </Link>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {(page > 1 || hasOlder) && (

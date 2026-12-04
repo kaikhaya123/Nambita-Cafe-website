@@ -25,7 +25,7 @@ export default async function SalesPage({ searchParams }: Readonly<{ searchParam
 
   return (
     <DashboardShell role={session.role} staffName={session.name} persistentNav title="Sales">
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <main className="w-full space-y-6 px-4 py-8 sm:px-6">
         <ReportHeader title="Sales" range={range} basePath="/dashboard/sales" />
 
         {report ? (

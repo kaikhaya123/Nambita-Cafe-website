@@ -27,8 +27,8 @@ export default async function OrderHistoryPage({
 
   return (
     <DashboardShell role={session.role} staffName={session.name} persistentNav title="Order History">
-      <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-        <h1 className="text-center font-teko text-4xl uppercase leading-none tracking-[0.03em] sm:text-5xl lg:sr-only">
+      <main className="w-full space-y-6 px-4 py-8 sm:px-6">
+        <h1 className="text-left font-teko text-4xl uppercase leading-none tracking-[0.03em] sm:text-5xl lg:sr-only">
           Order History
         </h1>
         {result ? <OrderHistoryList rows={result.rows} total={result.total} page={page} search={search} /> : <ReportError />}

@@ -13,6 +13,8 @@ import type { StaffRole } from '@/lib/staff-auth'
 const navItems: { href: string; label: string; icon: string; managerOnly: boolean }[] = [
   { href: '/dashboard', label: 'Orders', icon: '/Icons/paper-bag.png', managerOnly: false },
   { href: '/dashboard/history', label: 'History', icon: '/Icons/order.png', managerOnly: false },
+  { href: '/dashboard/checklist', label: 'Checklist', icon: '/Icons/checklist.png', managerOnly: false },
+  { href: '/dashboard/stock', label: 'Stock', icon: '/Icons/track.png', managerOnly: false },
   { href: '/dashboard/sales', label: 'Sales', icon:'/Icons/pos.png', managerOnly: false },
   { href: '/dashboard/menu-performance', label: 'Performance', icon: '/Icons/teamwork.png', managerOnly: true },
   { href: '/dashboard/team', label: 'Team', icon: '/Icons/profile.png', managerOnly: true },
@@ -193,7 +195,15 @@ export default function DashboardShell({
             </div>
 
             {/* Today's date: short on phones, written out in full on bigger screens. */}
-            <div className="flex min-w-0 items-center justify-end text-right">
+            <div className="flex min-w-0 items-center justify-end gap-2 text-right">
+              <Image
+                src="/Icons/calendar.png"
+                alt=""
+                aria-hidden
+                width={512}
+                height={512}
+                className="h-4 w-4 shrink-0 object-contain brightness-0 invert sm:h-5 sm:w-5"
+              />
               <p className="truncate text-xs font-bold sm:text-sm">
                 <span className="md:hidden">{todayShort}</span>
                 <span className="hidden md:inline">{todayLong}</span>

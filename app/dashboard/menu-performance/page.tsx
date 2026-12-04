@@ -30,7 +30,7 @@ export default async function MenuPerformancePage({
 
   return (
     <DashboardShell role={session.role} staffName={session.name} persistentNav title="Performance">
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <main className="w-full space-y-6 px-4 py-8 sm:px-6">
         <ReportHeader title="Performance" range={range} basePath="/dashboard/menu-performance" />
 
         {report ? (

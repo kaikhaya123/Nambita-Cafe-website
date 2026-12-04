@@ -26,7 +26,7 @@ export default async function OrderDetailsPage({ params }: Readonly<{ params: Pr
 
   return (
     <DashboardShell role={session.role} staffName={session.name} persistentNav title="Order Details">
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+      <main className="w-full px-4 py-8 sm:px-6">
         {order ? <OrderDetailsView order={order} /> : <ReportError />}
       </main>
     </DashboardShell>

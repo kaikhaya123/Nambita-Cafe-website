@@ -42,6 +42,7 @@ Run these in the Supabase **SQL Editor**, in this order:
 3. `supabase/migrations/003_order_fulfillment.sql` adds the kitchen stages (safe to run on a new project too).
 4. `supabase/migrations/004_staff_accounts.sql` creates the staff login accounts.
 5. `supabase/migrations/005_rate_limits.sql` switches on rate limiting (e.g. max checkouts per visitor). Until it's run, the site works but limits nothing.
+6. `supabase/migrations/006_checklist_photos.sql` switches on the "clean cafe" photos on the Daily Checklist (a private Storage bucket `checklist-photos` and a `checklist_photos` table). Until it's run, the checklist works but adding a photo shows an error.
 
 In the Yoco dashboard, point the webhook at `https://<your-domain>/api/webhooks/yoco`.
 
@@ -65,6 +66,7 @@ Lines marked `WARN` need attention; each one says what to do. The code is in `sc
 - Keep at least one recent copy somewhere other than this computer, so a broken laptop doesn't take the backups with it.
 - If the Supabase project is on the **Pro** plan, Supabase also keeps daily backups itself (Project → Database → Backups). On the **Free** plan it doesn't, so `ops:backup` is your only copy.
 - The website's code is backed up by git and GitHub; only the database needs these backups.
+- `ops:backup` does **not** copy the checklist photos (they're pictures in Supabase Storage, not database rows). To keep one, open it on the Daily Checklist and save it.
 
 ---
 
@@ -79,7 +81,7 @@ app/                    Pages and API routes. The folder path is the URL.
   privacy/, terms/        /privacy, /terms   Privacy Policy and Terms & Refund Policy
   checkout/page.tsx       /checkout      Details → review → pay
   checkout/success/       /checkout/success   After paying: live order progress
-  dashboard/              /dashboard…    Staff area: orders board, order history, sales, performance, team
+  dashboard/              /dashboard…    Staff area: orders board, order history, daily checklist, stock list, sales, performance, team
   nambita-staff-access/   Dashboard login (Staff or Manager, name, password)
   api/                    Server code the pages call (never runs in the browser)
 
@@ -97,11 +99,17 @@ lib/                    Logic and data that isn't a component
   orders.ts               order types, kitchen stages and short order numbers (Order No. 005)
   order-history.ts        loads orders for the Order History and order details pages
   analytics.ts            numbers for the sales and performance reports
+  daily-checklist.ts      THE DAILY CHECKLIST: opening, during-service and closing duties
+  stock-list.ts           THE STOCK LIST: items on the daily stock table, and the low-stock level
+  daily-storage.ts        saves the checklist and stock list in the browser, per branch per day
+  csv-download.ts         downloads rows as a spreadsheet file (the stock list Export and History downloads)
   email/order-emails.ts   receipt and "ready" emails
   staff-*.ts, security/   staff accounts, logins and the login cookie
   supabase.ts             database connection
   api-response.ts         small helpers shared by the API routes
   rate-limit.ts           limits how often something can happen (e.g. checkouts per visitor)
+  checklist-photos.ts     saves and loads the checklist's "clean cafe" photos (Supabase Storage)
+  use-checklist-photos.ts the checklist page's side of those photos (shrinks them before upload)
 
 scripts/ops/            Maintenance commands (npm run ops:check, ops:monthly). See "Maintenance commands"
 supabase/               SQL for setting up the database
@@ -155,7 +163,7 @@ Everyone has an account (their name in the list), but passwords are shared per r
 
 | Page | Who can see it |
 | --- | --- |
-| Orders board, Order history, Sales | Staff and managers |
+| Orders board, Order history, Daily checklist, Stock list, Sales | Staff and managers |
 | Performance, Team | Managers only |
 
 ---
@@ -176,6 +184,8 @@ Everyone has an account (their name in the list), but passwords are shared per r
 | Change Google Analytics | the ID: `NEXT_PUBLIC_GA_MEASUREMENT_ID` in `.env.local` and Vercel. It only runs on the live site, and only after the visitor presses **Accept** on the cookie banner (`components/layout/CookieBanner.tsx`). Which pages it skips: `lib/analytics-consent.ts` (never `/dashboard`, staff login or `/checkout/success`) |
 | Change the Privacy Policy or Terms & Refunds | `components/legal/PrivacyPolicy.tsx` / `TermsOfSale.tsx` (and update the "last updated" date at the top of the file). Update them whenever checkout, refunds or the services we use change |
 | Change a font | `app/layout.tsx`. Only use fonts licensed for business websites (e.g. Google Fonts), never "trial" or "personal use" fonts |
+| Add, remove or reword a daily checklist duty | `lib/daily-checklist.ts` (give a new duty its own `id`) |
+| Add, remove or rename a stock list item | `lib/stock-list.ts` |
 | Change the checkout form | `components/checkout/DetailsStep.tsx` (and the checks in `app/api/checkout/route.ts`) |
 
 ---
@@ -184,7 +194,7 @@ Everyone has an account (their name in the list), but passwords are shared per r
 
 1. **Never trust the browser with money.** Prices and totals are always worked out on the server from `lib/menu-data.ts`.
 2. **Server-only files stay on the server.** Never import these from a file that starts with `'use client'`:
-   `lib/supabase.ts`, `lib/staff-*.ts`, `lib/security/*`, `lib/email/*`, `lib/analytics.ts`, `lib/api-response.ts`, `lib/rate-limit.ts`, `lib/order-history.ts`.
+   `lib/supabase.ts`, `lib/staff-*.ts`, `lib/security/*`, `lib/email/*`, `lib/analytics.ts`, `lib/api-response.ts`, `lib/rate-limit.ts`, `lib/order-history.ts`, `lib/checklist-photos.ts`.
    They use secret keys that must never reach a customer's browser.
 3. **Every staff API route checks the login first** (`getStaffSession()` / `isStaffAuthenticated()`), and manager-only ones check `role === 'manager'`. Keep that check when you add a new route.
 4. **`'use client'` only where needed.** Add it at the top of a component when it uses state (`useState`), effects, click handlers or animations. Pages that only arrange sections (like `app/page.tsx`) don't need it.

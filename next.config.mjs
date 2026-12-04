@@ -16,12 +16,15 @@ const googleAnalytics = {
   img: 'https://*.google-analytics.com https://*.googletagmanager.com',
 }
 
+// The Daily Checklist's "clean cafe" photos are shown straight from Supabase Storage (private, short-lived links).
+const supabaseOrigin = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).origin : ''
+
 const contentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} ${googleAnalytics.script};
   connect-src 'self' ${googleAnalytics.connect};
   style-src 'self' 'unsafe-inline';
-  img-src 'self' blob: data: ${googleAnalytics.img};
+  img-src 'self' blob: data: ${googleAnalytics.img} ${supabaseOrigin};
   font-src 'self';
   object-src 'none';
   base-uri 'self';

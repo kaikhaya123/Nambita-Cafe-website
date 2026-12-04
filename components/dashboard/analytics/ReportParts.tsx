@@ -11,7 +11,7 @@ export function ReportHeader({
   basePath,
 }: Readonly<{ title: string; range: ReportRangeKey; basePath: string }>) {
   return (
-    <div className="flex flex-col items-center gap-4 text-center">
+    <div className="flex flex-col items-start gap-4 text-left">
       {/* On large screens the title shows in the header bar, so it's only kept here for screen readers. */}
       <h1 className="font-teko text-4xl uppercase leading-none tracking-[0.03em] sm:text-5xl lg:sr-only">{title}</h1>
       <nav aria-label="Date range" className="flex gap-1 rounded-full border border-black-900/25 bg-white p-1">
@@ -42,7 +42,7 @@ export function Card({
     <section className="rounded-2xl border border-black-900/20 bg-white p-5 sm:p-6">
       {title && (
         <h2 className="flex items-center gap-2 text-sm font-bold text-black-900">
-          {icon && <ReportIcon name={icon} className="h-4 w-4 text-black-900/80" />}
+          {icon && <ReportIcon name={icon} className="h-6 w-6 text-black-900/80" />}
           {title}
         </h2>
       )}
@@ -84,10 +84,10 @@ export function StatTile({
 }: Readonly<{ label: string; value: string; icon?: ReportIconName; children?: React.ReactNode }>) {
   return (
     <div className="rounded-2xl border border-black-900/20 bg-white p-5">
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-3">
         {icon && (
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-yellow text-black-900">
-            <ReportIcon name={icon} className="h-[18px] w-[18px]" />
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-yellow text-black-900">
+            <ReportIcon name={icon} className="h-7 w-7" />
           </span>
         )}
         <p className="text-xs text-black-900/80">{label}</p>
