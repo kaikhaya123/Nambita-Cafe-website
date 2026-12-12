@@ -23,7 +23,7 @@ function HandDrawnHeart() {
       width={600}
       height={409}
       sizes="80px"
-      priority
+      preload
       className="ml-[0.08em] inline-block h-[0.8em] w-auto align-baseline brightness-0 invert"
     />
   )

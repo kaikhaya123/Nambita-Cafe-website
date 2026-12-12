@@ -185,7 +185,7 @@ export default function DashboardShell({
                   alt="Nambita Cafe"
                   width={1920}
                   height={960}
-                  priority
+                  preload
                   className="h-10 w-auto sm:h-14"
                 />
               </Link>

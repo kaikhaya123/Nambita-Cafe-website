@@ -15,7 +15,7 @@ export default function NambitaCafe() {
           alt="Nambita Cafe background"
           fill
           className="object-cover object-center opacity-10"
-          priority
+          preload
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-brand-offwhite" />

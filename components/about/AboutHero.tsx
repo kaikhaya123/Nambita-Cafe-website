@@ -16,7 +16,7 @@ export default function AboutHero() {
         fill
         className="object-cover object-center"
         sizes="100vw"
-        priority
+        preload
       />
       <div
         className="absolute inset-0 z-10"

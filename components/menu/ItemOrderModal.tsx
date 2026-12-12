@@ -13,7 +13,7 @@ interface ItemOrderModalProps {
   onAdd: (item: MenuItem, quantity: number) => void
 }
 
-export default function ItemOrderModal({ item, onClose, onAdd }: ItemOrderModalProps) {
+export default function ItemOrderModal({ item, onClose, onAdd }: Readonly<ItemOrderModalProps>) {
   const [quantity, setQuantity] = useState(1)
 
   const total = item.price * quantity
@@ -86,7 +86,8 @@ export default function ItemOrderModal({ item, onClose, onAdd }: ItemOrderModalP
             <button
               type="button"
               onClick={handleAdd}
-              className="btn mt-6 flex w-full justify-between bg-brand-yellow text-black-900"
+              // `rounded-3xl` = the same corner radius as the pop-up's outer corners.
+              className="btn mt-6 flex w-full justify-between rounded-3xl bg-brand-yellow text-black-900"
             >
               <span>Add to Order</span>
               <span>R{total.toFixed(2)}</span>

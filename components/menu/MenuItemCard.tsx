@@ -54,7 +54,8 @@ export default function MenuItemCard({
         <button
           type="button"
           onClick={() => onQuickAdd(item)}
-          className="btn btn-sm flex w-full gap-1.5 bg-brand-yellow text-black transition-opacity hover:opacity-85"
+          // `rounded-2xl` = the same corner radius as the card itself, so the button's corners echo the card's.
+          className="btn btn-sm flex w-full gap-1.5 rounded-2xl bg-brand-yellow text-black transition-opacity hover:opacity-85"
         >
           <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-black-900 text-brand-yellow sm:h-5 sm:w-5">
             <svg viewBox="0 0 24 24" fill="none" className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true">

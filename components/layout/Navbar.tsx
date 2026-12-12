@@ -20,6 +20,9 @@ const primaryNavLinks = [
   findCafeLink
 ] as const
 
+// The slide-up mobile menu also starts with "Home" (on desktop the logo in the middle of the bar does that job).
+const mobileNavLinks = [{ name: 'Home', href: '/' }, ...primaryNavLinks] as const
+
 // Nav links use the same font style as the site headings (Teko, bold, uppercase).
 // Teko is a narrow font, so it needs a bigger size than a normal font to read at the same width.
 // White while the bar floats over the home page video, black on the yellow bar.
@@ -112,7 +115,7 @@ export default function Navbar() {
           alt="Nambita Cafe"
           width={140}
           height={140}
-          priority
+          preload
           sizes="(max-width: 640px) 96px, 140px"
           className={`h-14 w-auto object-contain transition-[filter] duration-300 sm:h-16 ${overVideo ? 'brightness-0 invert' : ''}`}
         />
@@ -185,7 +188,7 @@ export default function Navbar() {
 
             <div className="flex flex-1 flex-col justify-center">
               <ul className="flex w-full flex-col items-start">
-                {primaryNavLinks.map((item, index) => (
+                {mobileNavLinks.map((item, index) => (
                   <motion.li
                     key={item.name}
                     initial={{ opacity: 0, x: -24 }}

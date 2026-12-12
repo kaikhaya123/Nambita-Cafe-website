@@ -9,7 +9,7 @@ interface AddedToCartToastProps {
   onView: () => void
 }
 
-export default function AddedToCartToast({ itemName, onView }: AddedToCartToastProps) {
+export default function AddedToCartToast({ itemName, onView }: Readonly<AddedToCartToastProps>) {
   return (
     <AnimatePresence>
       {itemName && (

@@ -89,6 +89,8 @@ export const menuSections: MenuSection[] = [
     items: [
       { id: 'smoothie', name: 'SMOOTHIE', description: 'Freshly blended smoothie, cold and refreshing.', price: 55, image: '/Images/ChatGPT Image Jul 13, 2026, 04_12_00 PM-Photoroom.png' },
       { id: 'iced-coffee', name: 'ICED COFFEE', description: 'Cold coffee over ice for a fresh pick-me-up.', price: 35, image: '/Images/ChatGPT Image Jul 13, 2026, 04_26_07 PM-Photoroom.png' },
+      { id: 'strawberry-refresher', name: 'STRAWBERRY REFRESHER', description: 'Sparkling strawberry drink served ice cold.', price: 25, image: '/Images/menu/strawberry-refresher.png' },
+      { id: 'bubblegum-refresher', name: 'BUBBLEGUM REFRESHER', description: 'Sparkling bubblegum-flavoured drink served ice cold.', price: 25, image: '/Images/menu/bubblegum-refresher.png' },
       { id: 'coke', name: 'COKE', description: 'Classic chilled coke served cold.', price: 15, image: '/Images/pngwing.com (1).png' },
     ],
   },
