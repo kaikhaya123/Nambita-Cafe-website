@@ -63,7 +63,7 @@ export default function MenuCarousel() {
           aria-label="Previous menu items"
           className="absolute left-0 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-60 sm:flex"
         >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="15 18 9 12 15 6" />
           </svg>
         </button>
@@ -74,7 +74,7 @@ export default function MenuCarousel() {
           aria-label="Next menu items"
           className="absolute right-0 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-60 sm:flex"
         >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </button>
@@ -106,7 +106,7 @@ export default function MenuCarousel() {
                 className="relative z-10 mx-auto mt-auto flex h-10 min-h-10 items-center gap-2 font-teko font-bold uppercase tracking-[0.05em] text-lg text-black-900 opacity-100 transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
               >
                 Order Now
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </Link>

@@ -6,7 +6,10 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { pageEase } from '@/lib/motion'
 
-const heroShowcaseVideo = '/Video/Img 9659_preview.mp4'
+// Web-compressed 720p copy (2.9 MB, was 8.4 MB) with "fast start", so it plays before it has fully downloaded.
+// The poster is its first frame (35 KB), shown instantly while the video loads.
+const heroShowcaseVideo = '/Video/hero.mp4'
+const heroShowcasePoster = '/Video/hero-poster.webp'
 
 // Calligraphy heart after the headline (public/Images/Heart-trimmed.png).
 // Heart-trimmed.png is Heart.png with the empty space around the heart cut off, so the image
@@ -41,6 +44,7 @@ export default function HomeHero() {
           loop
           playsInline
           preload="metadata"
+          poster={heroShowcasePoster}
           aria-label="Nambita Cafe"
           className="absolute inset-0 h-full w-full object-cover object-center"
         >
@@ -73,6 +77,7 @@ export default function HomeHero() {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-8 z-20 hidden justify-center lg:flex">
         <motion.svg
+          aria-hidden="true"
           width="30"
           height="30"
           viewBox="0 0 24 24"

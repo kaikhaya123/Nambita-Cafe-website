@@ -10,6 +10,7 @@ export default function SectionDivider({
   return (
     <div className="relative h-[86px] w-full overflow-hidden" aria-hidden="true">
       <svg
+        aria-hidden="true"
         className="absolute bottom-0 left-0 h-full w-full"
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"

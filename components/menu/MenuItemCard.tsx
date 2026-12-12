@@ -37,7 +37,8 @@ export default function MenuItemCard({
         {/* Fills the card's rounded top corners with a soft shade (see MenuItemPhoto). */}
         <MenuItemPhoto
           item={item}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          // The menu grid is 2 cards wide on phones and tablets, 3 from `lg` up (see MenuSection.tsx).
+          sizes="(min-width: 1024px) 33vw, 50vw"
           className="aspect-square sm:aspect-[4/3]"
           loading={loadImmediately ? 'eager' : 'lazy'}
         />
@@ -62,7 +63,8 @@ export default function MenuItemCard({
               <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
             </svg>
           </span>
-          Add to Cart
+          {/* In its own <span>: the button's `gap-1.5` sets the space between the + circle and the words. */}
+          <span>Add to Cart</span>
         </button>
       </div>
     </motion.div>

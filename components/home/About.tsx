@@ -95,7 +95,9 @@ export default function AboutTeaser() {
                 className="btn group relative z-10 gap-3 bg-white pr-2 text-black-900 shadow-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black-900"
               >
                 <span className="relative">About Nambita Cafe</span>
+                {/* Decorative arrow: the link text already says where it goes, so screen readers skip it. */}
                 <svg
+                  aria-hidden="true"
                   className="relative h-8 w-8 rotate-45 rounded-full border border-black-900 bg-white p-2 transition duration-300 ease-linear group-hover:rotate-90"
                   viewBox="0 0 16 19"
                   xmlns="http://www.w3.org/2000/svg"

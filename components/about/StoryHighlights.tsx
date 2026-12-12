@@ -14,7 +14,9 @@ const storyHighlights = [
       'From the first pour to the final cup, Nambita Cafe is built around simple quality, warm service, and a relaxed atmosphere that makes every visit feel easy and familiar.',
   },
   {
-    video: '/Video/3812149606482491855_preview.mp4',
+    // Web-compressed copy (2.8 MB, was 11.3 MB) sized for this card. The poster is its first frame, shown while it loads.
+    video: '/Video/our-story.mp4',
+    poster: '/Video/our-story-poster.webp',
     alt: 'Guest enjoying refreshments at Nambita Cafe',
     copy:
       'Whether you stop in for coffee, smoothies, or a quick bite, our space is designed to bring people together for casual moments, fresh flavours, and an inviting cafe experience.',
@@ -48,13 +50,16 @@ export default function StoryHighlights() {
                     src={item.image}
                     alt={item.alt}
                     fill
-                    sizes="100vw"
+                    // How wide the card really is: full width on phones, half the page (max ~490px) from `md` up.
+                    sizes="(min-width: 1024px) 490px, (min-width: 768px) 50vw, 100vw"
                     className="object-cover"
                   />
                 ) : (
                   <video
                     src={item.video}
+                    poster={item.poster}
                     aria-label={item.alt}
+                    preload="metadata"
                     autoPlay
                     muted
                     loop

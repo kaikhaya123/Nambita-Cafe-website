@@ -17,8 +17,8 @@ export default function CookieBanner() {
   return (
     // A slim full-width strip, so it doesn't cover the hero title.
     // Below `lg` the yellow "Order Now" bar (Navbar.tsx) is fixed to the bottom, so this sits just above it.
-    <div
-      role="region"
+    // A <section> with an aria-label is a named "region" that screen readers can jump to.
+    <section
       aria-label="Cookie choice"
       className="fixed inset-x-0 bottom-[calc(80px+env(safe-area-inset-bottom))] z-[100] px-2 sm:bottom-[calc(96px+env(safe-area-inset-bottom))] lg:bottom-0 lg:px-0"
     >
@@ -46,6 +46,6 @@ export default function CookieBanner() {
           </button>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
