@@ -8,11 +8,14 @@ export default function MenuSection({
   items,
   onSelectItem,
   onQuickAdd,
+  isFirstSection = false,
 }: Readonly<{
   title: string
   items: ReadonlyArray<MenuItem>
   onSelectItem: (item: MenuItem) => void
   onQuickAdd: (item: MenuItem) => void
+  /** The top section of the menu: its photos are on screen straight away, so they load immediately. */
+  isFirstSection?: boolean
 }>) {
   return (
     <div className="mb-16 last:mb-12">
@@ -23,7 +26,14 @@ export default function MenuSection({
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 sm:gap-y-8 lg:grid-cols-3">
         {items.map((item, index) => (
-          <MenuItemCard key={item.id} item={item} index={index} onSelect={onSelectItem} onQuickAdd={onQuickAdd} />
+          <MenuItemCard
+            key={item.id}
+            item={item}
+            index={index}
+            onSelect={onSelectItem}
+            onQuickAdd={onQuickAdd}
+            loadImmediately={isFirstSection}
+          />
         ))}
       </div>
     </div>

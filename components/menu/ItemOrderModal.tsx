@@ -3,8 +3,8 @@
 // Pop-up for one menu item: bigger photo, description, quantity picker and "Add to Order".
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
+import MenuItemPhoto from '@/components/menu/MenuItemPhoto'
 import { MAX_LINE_QUANTITY, type MenuItem } from '@/lib/menu-data'
 
 interface ItemOrderModalProps {
@@ -40,10 +40,9 @@ export default function ItemOrderModal({ item, onClose, onAdd }: ItemOrderModalP
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           onClick={(event) => event.stopPropagation()}
         >
-          <div className="relative aspect-[4/3] w-full bg-white">
-            <div className="absolute inset-6">
-              <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 100vw, 512px" className="object-contain" />
-            </div>
+          <div className="relative">
+            {/* Fills the pop-up's rounded top corners with a soft shade (same as the menu cards). */}
+            <MenuItemPhoto item={item} sizes="(max-width: 640px) 100vw, 512px" className="aspect-[4/3]" loading="eager" />
             <button
               type="button"
               aria-label="Close"

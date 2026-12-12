@@ -145,17 +145,14 @@
  * don't understand svh drop the whole calc() as invalid, so a plain vh
  * value comes first as the fallback and @supports upgrades it.
  */
+/* Home hero: the full screen height. On the home page the navbar floats over the top of the video
+   (it's `fixed` there, see components/layout/Navbar.tsx), so nothing needs taking off. */
 .hero-viewport-home {
-  height: calc(100vh - 6rem);
+  height: 100vh;
 }
 @supports (height: 100svh) {
   .hero-viewport-home {
-    height: calc(100svh - 6rem);
-  }
-}
-@media (min-width: 640px) {
-  .hero-viewport-home {
-    height: calc(100vh - 7.5rem);
+    height: 100svh;
   }
 }
 

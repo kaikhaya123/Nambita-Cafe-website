@@ -10,6 +10,9 @@ export interface MenuItem {
   description: string
   price: number
   image: string
+  /** true for a full photo (with a background) that should fill the card edge to edge with a soft shade.
+   *  Leave it out for cut-out PNGs, which are shown whole on white. */
+  fillPhoto?: boolean
 }
 
 export interface MenuSection {
@@ -37,6 +40,19 @@ export function lineTotal(line: OrderLine) {
 }
 
 export const menuSections: MenuSection[] = [
+  {
+    title: 'Platters',
+    items: [
+      {
+        id: 'platter-for-2',
+        name: 'PLATTER FOR 2',
+        description: '6 wings, 2 wors rolls and large chips, served with a 1.5L Coke. Made for sharing.',
+        price: 200,
+        image: '/Images/menu/platter-for-2.jpeg',
+        fillPhoto: true,
+      },
+    ],
+  },
   {
     title: 'Original Wors Roll',
     items: [

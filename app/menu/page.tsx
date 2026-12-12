@@ -51,13 +51,14 @@ export default function NambitaCafeMenuPage() {
       {/* No top padding, so the first black category bar sits right under the navbar. */}
       <section className="border-b border-black bg-brand-offwhite pb-14 sm:pb-16 md:pb-24">
         <div className="mx-auto w-full px-4 sm:px-5 lg:px-10">
-          {menuSections.map((section) => (
+          {menuSections.map((section, sectionIndex) => (
             <MenuSection
               key={section.title}
               title={section.title}
               items={section.items}
               onSelectItem={setSelectedItem}
               onQuickAdd={handleQuickAdd}
+              isFirstSection={sectionIndex === 0}
             />
           ))}
         </div>

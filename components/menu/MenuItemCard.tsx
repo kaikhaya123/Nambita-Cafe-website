@@ -2,8 +2,8 @@
 
 // One menu item: photo, name, price, and a quick "Add to Cart" button. Clicking the photo opens ItemOrderModal.
 
-import Image from 'next/image'
 import { motion } from 'framer-motion'
+import MenuItemPhoto from '@/components/menu/MenuItemPhoto'
 import type { MenuItem } from '@/lib/menu-data'
 import { pageEase } from '@/lib/motion'
 
@@ -12,11 +12,14 @@ export default function MenuItemCard({
   index,
   onSelect,
   onQuickAdd,
+  loadImmediately = false,
 }: Readonly<{
   item: MenuItem
   index: number
   onSelect: (item: MenuItem) => void
   onQuickAdd: (item: MenuItem) => void
+  /** true for cards at the top of the menu, so their photo isn't held back until scrolled to. */
+  loadImmediately?: boolean
 }>) {
   return (
     <motion.div
@@ -31,18 +34,13 @@ export default function MenuItemCard({
         onClick={() => onSelect(item)}
         className="block w-full text-left"
       >
-        {/* The whole photo is shown (object-contain), with a small margin so it never touches the card edge. */}
-        <div className="relative aspect-square w-full bg-white sm:aspect-[4/3]">
-          <div className="absolute inset-4 sm:inset-5">
-            <Image
-              src={item.image}
-              alt={item.name}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-contain"
-            />
-          </div>
-        </div>
+        {/* Fills the card's rounded top corners with a soft shade (see MenuItemPhoto). */}
+        <MenuItemPhoto
+          item={item}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="aspect-square sm:aspect-[4/3]"
+          loading={loadImmediately ? 'eager' : 'lazy'}
+        />
         <div className="p-3 pb-1.5 sm:p-3.5 sm:pb-0">
           <h3 className="font-teko text-[0.88rem] sm:text-[0.98rem] uppercase leading-tight tracking-[0.02em] sm:tracking-[0.03em] text-black-900 md:text-[1.05rem] md:tracking-[0.04em]">
             {item.name}

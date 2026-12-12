@@ -32,6 +32,26 @@ const legalLinks = [
 const headingClass = 'font-teko text-xl uppercase leading-none tracking-[0.08em] text-white'
 const linkClass = 'font-dm-sans text-sm text-white/80 transition-colors duration-300 hover:text-brand-caramel'
 
+// Modern outline map pin for the Locations list. Drawn in SVG with `currentColor`, so it's always crisp and
+// takes the text colour: white normally, caramel when the address is hovered.
+function MapPinIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="mt-[3px] h-[18px] w-[18px] shrink-0 text-white transition-colors duration-300 group-hover:text-brand-caramel"
+    >
+      <path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  )
+}
+
 export default function Footer() {
   return (
     <footer id="footer-contact" className="relative bg-black-900 text-white">
@@ -72,8 +92,7 @@ export default function Footer() {
                 {/* Pin icon, then the branch name on its own line and the address split over two short lines.
                     The address lines are indented to start under the name, not under the pin. */}
                 <a href={directionsHref(location)} target="_blank" rel="noreferrer" className={`group flex gap-2 leading-relaxed ${linkClass}`}>
-                  {/* Black icon image: `brightness-0 invert` makes it pure white, like the Contact Us icons. */}
-                  <Image src="/Icons/location.png" alt="" width={18} height={18} aria-hidden="true" className="mt-[3px] h-[18px] w-[18px] shrink-0 object-contain brightness-0 invert" />
+                  <MapPinIcon />
                   <span>
                     <span className="mb-1 block font-dm-sans-bold text-white group-hover:text-brand-caramel">{location.name}</span>
                     <span className="block">{location.addressLine1}</span>
@@ -119,8 +138,10 @@ export default function Footer() {
 
       {/* Copyright strip. Extra bottom padding below `lg` so the fixed yellow "Order Now" bar doesn't cover it. */}
       <div className="px-6 pb-24 pt-6 sm:px-10 lg:pb-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 text-center text-xs tracking-[0.02em] text-white sm:text-sm">
-          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+        {/* Phones: stacked and centred. From `sm` up: spread across the same width as the footer columns above,
+            legal links on the left and the copyright on the right. */}
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 text-center text-xs tracking-[0.02em] text-white sm:flex-row sm:justify-between sm:text-sm">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-start">
             {legalLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>

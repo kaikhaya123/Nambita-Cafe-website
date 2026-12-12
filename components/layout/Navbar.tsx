@@ -22,14 +22,41 @@ const primaryNavLinks = [
 
 // Nav links use the same font style as the site headings (Teko, bold, uppercase).
 // Teko is a narrow font, so it needs a bigger size than a normal font to read at the same width.
-const navLinkClass =
-  'font-teko font-bold text-lg uppercase leading-none tracking-[0.05em] text-black-900 transition-opacity duration-200 hover:opacity-60'
+// White while the bar floats over the home page video, black on the yellow bar.
+const navLinkClass = (overVideo: boolean) =>
+  `font-teko font-bold text-lg uppercase leading-none tracking-[0.05em] transition-[color,opacity] duration-300 hover:opacity-60 ${
+    overVideo ? 'text-white drop-shadow-md' : 'text-black-900'
+  }`
+
+// On the home page the bar floats see-through over the hero video, then turns yellow once you scroll past it.
+function useScrolledPastHero(isHome: boolean) {
+  const [pastHero, setPastHero] = useState(false)
+
+  useEffect(() => {
+    if (!isHome) return
+    // "Past the hero" = the video has scrolled up behind the bar (the bar is at most 96px tall).
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight - 96)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [isHome])
+
+  return pastHero
+}
 
 export default function Navbar() {
   const pathname = usePathname()
   const [isMenuActive, setIsMenuActive] = useState(false)
   const { cart } = useCart()
   const cartCount = cart.length
+  const isHome = pathname === '/'
+  const pastHero = useScrolledPastHero(isHome)
+  // See-through only on the home page, above the video, and not while the white mobile menu is open.
+  const overVideo = isHome && !pastHero && !isMenuActive
 
   useEffect(() => {
     if (!isMenuActive) return
@@ -53,13 +80,26 @@ export default function Navbar() {
 
   return (
     <>
-    <header className="sticky top-0 z-[85] flex h-20 w-full items-center bg-brand-yellow px-[clamp(0.75rem,3vw,2rem)] shadow-[0_1px_0_rgba(0,0,0,0.08)] sm:h-24 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+    {/* On the home page the bar is `fixed` (takes no space), so the hero video starts at the very top behind it.
+        Everywhere else it's `sticky` and sits above the page as normal. */}
+    <header
+      className={`${isHome ? 'fixed inset-x-0' : 'sticky'} top-0 z-[85] flex h-20 w-full items-center px-[clamp(0.75rem,3vw,2rem)] transition-[background-color,box-shadow] duration-300 sm:h-24 lg:grid lg:grid-cols-[1fr_auto_1fr] ${
+        overVideo ? 'bg-transparent shadow-none' : 'bg-brand-yellow shadow-[0_1px_0_rgba(0,0,0,0.08)]'
+      }`}
+    >
+      {/* Soft dark fade from the top over the video, so the white logo and links stay readable on bright frames. */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[150%] bg-gradient-to-b from-black-900/60 via-black-900/25 to-transparent transition-opacity duration-300 ${
+          overVideo ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
       <div className="flex items-center gap-3 text-white sm:gap-4">
         <nav className="hidden items-center gap-7 lg:ml-4 lg:flex">
           {primaryNavLinks
             .filter((item) => item !== findCafeLink)
             .map((item) => (
-              <Link key={item.name} href={item.href} className={navLinkClass}>
+              <Link key={item.name} href={item.href} className={navLinkClass(overVideo)}>
                 {item.name}
               </Link>
             ))}
@@ -74,12 +114,12 @@ export default function Navbar() {
           height={140}
           priority
           sizes="(max-width: 640px) 96px, 140px"
-          className="h-14 w-auto object-contain sm:h-16"
+          className={`h-14 w-auto object-contain transition-[filter] duration-300 sm:h-16 ${overVideo ? 'brightness-0 invert' : ''}`}
         />
       </Link>
 
       <div className="ml-auto flex items-center justify-end gap-4 lg:ml-0 lg:col-start-3">
-        <Link href={findCafeLink.href} className={`hidden lg:mr-3 lg:inline ${navLinkClass}`}>
+        <Link href={findCafeLink.href} className={`hidden lg:mr-3 lg:inline ${navLinkClass(overVideo)}`}>
           {findCafeLink.name}
         </Link>
 
@@ -87,11 +127,21 @@ export default function Navbar() {
           type="button"
           onClick={openCartDrawer}
           aria-label="View order"
-          className="relative flex h-14 w-14 items-center justify-center text-black-900 sm:h-16 sm:w-16"
+          className="relative flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16"
         >
-          <Image src="/Icons/shopping-cart.png" alt="" width={40} height={40} className="h-9 w-9 object-contain sm:h-10 sm:w-10" />
+          <Image
+            src="/Icons/shopping-cart.png"
+            alt=""
+            width={40}
+            height={40}
+            className={`h-9 w-9 object-contain transition-[filter] duration-300 sm:h-10 sm:w-10 ${overVideo ? 'brightness-0 invert' : ''}`}
+          />
           {cartCount > 0 && (
-            <span className="absolute right-1 top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-black-900 px-1 font-dm-sans text-xs font-bold leading-none text-white">
+            <span
+              className={`absolute right-1 top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full px-1 font-dm-sans text-xs font-bold leading-none ${
+                overVideo ? 'bg-white text-black-900' : 'bg-black-900 text-white'
+              }`}
+            >
               {cartCount}
             </span>
           )}
@@ -99,7 +149,11 @@ export default function Navbar() {
 
         <Link
           href="/menu"
-          className="btn hidden border border-black-900 bg-black-900 text-white hover:bg-transparent hover:text-black-900 lg:inline-flex"
+          className={`btn hidden border lg:inline-flex ${
+            overVideo
+              ? 'border-white bg-white text-black-900 hover:bg-transparent hover:text-white'
+              : 'border-black-900 bg-black-900 text-white hover:bg-transparent hover:text-black-900'
+          }`}
         >
           Order Now
         </Link>
