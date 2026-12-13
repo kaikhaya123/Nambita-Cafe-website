@@ -13,6 +13,15 @@ export const fulfillmentLabels: Record<FulfillmentStatus, string> = {
   collected: 'Collected',
 }
 
+// The button on the order details page that moves an order on: its text and the stage it moves to.
+// A collected order is finished, so it has no next step.
+export const nextFulfillmentStep: Record<FulfillmentStatus, { action: string; next: FulfillmentStatus } | null> = {
+  new: { action: 'Start Preparing', next: 'preparing' },
+  preparing: { action: 'Mark Ready', next: 'ready' },
+  ready: { action: 'Collected', next: 'collected' },
+  collected: null,
+}
+
 // Column each status stamps when an order moves into it.
 export const fulfillmentTimestampColumn: Record<FulfillmentStatus, string | null> = {
   new: null,

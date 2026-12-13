@@ -9,7 +9,7 @@
 //   using `useCart()` re-renders automatically (that's what useSyncExternalStore does).
 
 import { useCallback, useSyncExternalStore } from 'react'
-import { lineTotal, parseOrderLine, type AddOn, type MenuItem, type OrderLine } from './menu-data'
+import { MAX_LINE_QUANTITY, lineTotal, parseOrderLine, type AddOn, type MenuItem, type OrderLine } from './menu-data'
 
 const STORAGE_KEY = 'nambita-cart'
 
@@ -74,9 +74,16 @@ export function useCart() {
     setCart(cart.filter((line) => line.key !== key))
   }, [])
 
+  // Change how many of one line the customer wants (the + and − buttons in the cart).
+  // Kept between 1 and MAX_LINE_QUANTITY; to go below 1 the customer uses Remove.
+  const updateQuantity = useCallback((key: string, quantity: number) => {
+    const safeQuantity = Math.min(MAX_LINE_QUANTITY, Math.max(1, Math.round(quantity)))
+    setCart(cart.map((line) => (line.key === key ? { ...line, quantity: safeQuantity } : line)))
+  }, [])
+
   const clearCart = useCallback(() => setCart([]), [])
 
   // isHydrated: true once the saved cart has been loaded. Before that, an empty cart
   // might just mean "not loaded yet", so pages shouldn't say "your cart is empty".
-  return { cart: currentCart, addToCart, removeFromCart, clearCart, isHydrated: hasLoadedFromStorage }
+  return { cart: currentCart, addToCart, removeFromCart, updateQuantity, clearCart, isHydrated: hasLoadedFromStorage }
 }

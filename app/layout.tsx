@@ -29,7 +29,7 @@ const manrope = Manrope({
 // DM Sans: the body text font across the site (Tailwind `font-sans` and every paragraph).
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700', '800', '900'], // 900 = black, used by the item names in the cart
   variable: '--font-dm-sans',
   display: 'swap',
 })
@@ -42,7 +42,7 @@ const ncSerif = Cormorant_Garamond({
 
 const teko = Teko({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['300', '500', '600', '700'], // 300 = light, used by the cart's "Your Food Cart" heading
   variable: '--font-teko',
   display: 'swap',
 })

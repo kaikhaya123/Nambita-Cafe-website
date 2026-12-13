@@ -13,6 +13,12 @@ export interface MenuItem {
   /** true for a full photo (with a background) that should fill the card edge to edge with a soft shade.
    *  Leave it out for cut-out PNGs, which are shown whole on white. */
   fillPhoto?: boolean
+  /** Optional close-up copy for the cart: the same picture with the empty space around it cut away
+   *  (in public/Images/cart/). Leave it out and the cart uses `image`. */
+  cartImage?: string
+  /** A very light shade of the item's own colour (e.g. pink for the strawberry refresher), used as the
+   *  background behind its photo in the cart. Leave it out and the photo sits on white. */
+  tint?: string
 }
 
 export interface MenuSection {
@@ -48,7 +54,7 @@ export const menuSections: MenuSection[] = [
         name: 'PLATTER FOR 2',
         description: '6 wings, 2 wors rolls and large chips, served with a 1.5L Coke. Made for sharing.',
         price: 200,
-        image: '/Images/menu/platter-for-2.jpeg',
+        image: '/Images/menu/platter-for-2.jpeg', tint: '#f2ede0',
         fillPhoto: true,
       },
     ],
@@ -61,7 +67,7 @@ export const menuSections: MenuSection[] = [
         name: 'WORS ROLL COMBO',
         description: 'Grilled boerewors in a fresh roll with red onions, served with chips and a drink.',
         price: 65,
-        image: '/Images/Remove Logo from Image-Photoroom.png',
+        image: '/Images/Remove Logo from Image-Photoroom.png', tint: '#f7eae2',
       },
     ],
   },
@@ -73,31 +79,31 @@ export const menuSections: MenuSection[] = [
         name: '4 WINGS + FRIES ',
         description: '4 crumbed or flame-grilled wings served with a side of fries and a Coke.',
         price: 65,
-        image: '/Images/IMG_4311.png',
+        image: '/Images/IMG_4311.png', tint: '#f4e8df',
       },
       {
         id: 'wings-6-fries',
         name: '6 WINGS + FRIES + COKE',
         description: '6 crumbed or flame-grilled wings served with a side of fries and a Coke.',
         price: 85,
-        image: '/Images/menu/wings-combo.png',
+        image: '/Images/menu/wings-combo.png', tint: '#f5e6e0',
       },
     ],
   },
   {
     title: 'Original Drinks',
     items: [
-      { id: 'smoothie', name: 'SMOOTHIE', description: 'Freshly blended smoothie, cold and refreshing.', price: 55, image: '/Images/ChatGPT Image Jul 13, 2026, 04_12_00 PM-Photoroom.png' },
-      { id: 'iced-coffee', name: 'ICED COFFEE', description: 'Cold coffee over ice for a fresh pick-me-up.', price: 35, image: '/Images/ChatGPT Image Jul 13, 2026, 04_26_07 PM-Photoroom.png' },
-      { id: 'strawberry-refresher', name: 'STRAWBERRY REFRESHER', description: 'Sparkling strawberry drink served ice cold.', price: 25, image: '/Images/menu/strawberry-refresher.png' },
-      { id: 'bubblegum-refresher', name: 'BUBBLEGUM REFRESHER', description: 'Sparkling bubblegum-flavoured drink served ice cold.', price: 25, image: '/Images/menu/bubblegum-refresher.png' },
-      { id: 'coke', name: 'COKE', description: 'Classic chilled coke served cold.', price: 15, image: '/Images/pngwing.com (1).png' },
+      { id: 'smoothie', name: 'SMOOTHIE', description: 'Freshly blended smoothie, cold and refreshing.', price: 55, image: '/Images/ChatGPT Image Jul 13, 2026, 04_12_00 PM-Photoroom.png', tint: '#eee4e1', cartImage: '/Images/cart/smoothie.png' },
+      { id: 'iced-coffee', name: 'ICED COFFEE', description: 'Cold coffee over ice for a fresh pick-me-up.', price: 35, image: '/Images/ChatGPT Image Jul 13, 2026, 04_26_07 PM-Photoroom.png', tint: '#f0e8e0', cartImage: '/Images/cart/iced-coffee.png' },
+      { id: 'strawberry-refresher', name: 'STRAWBERRY REFRESHER', description: 'Sparkling strawberry drink served ice cold.', price: 25, image: '/Images/menu/strawberry-refresher.png', tint: '#f7e1e1', cartImage: '/Images/cart/strawberry-refresher.png' },
+      { id: 'bubblegum-refresher', name: 'BUBBLEGUM REFRESHER', description: 'Sparkling bubblegum-flavoured drink served ice cold.', price: 25, image: '/Images/menu/bubblegum-refresher.png', tint: '#e0f5fa', cartImage: '/Images/cart/bubblegum-refresher.png' },
+      { id: 'coke', name: 'COKE', description: 'Classic chilled coke served cold.', price: 15, image: '/Images/pngwing.com (1).png', tint: '#f7e4e6', cartImage: '/Images/cart/coke.png' },
     ],
   },
   {
     title: 'Sides',
     items: [
-      { id: 'fried-chips', name: 'FRIED CHIPS', description: 'Golden, crispy fried chips.', price: 20, image: '/Images/menu/fried-chips.png' },
+      { id: 'fried-chips', name: 'FRIED CHIPS', description: 'Golden, crispy fried chips.', price: 20, image: '/Images/menu/fried-chips.png', tint: '#fbf2df' },
     ],
   },
 ]

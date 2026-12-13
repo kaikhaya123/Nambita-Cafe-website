@@ -42,7 +42,8 @@ export default function ItemOrderModal({ item, onClose, onAdd }: Readonly<ItemOr
         >
           <div className="relative">
             {/* Fills the pop-up's rounded top corners with a soft shade (same as the menu cards). */}
-            <MenuItemPhoto item={item} sizes="(max-width: 640px) 100vw, 512px" className="aspect-[4/3]" loading="eager" />
+            {/* `tinted`: the photo sits on the item's own light colour, like in the cart. */}
+            <MenuItemPhoto item={item} sizes="(max-width: 640px) 100vw, 512px" className="aspect-[4/3]" loading="eager" tinted />
             <button
               type="button"
               aria-label="Close"

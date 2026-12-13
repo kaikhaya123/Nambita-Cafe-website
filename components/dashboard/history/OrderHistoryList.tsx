@@ -69,28 +69,29 @@ export default function OrderHistoryList({
           <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
             <thead>
               <tr className="divide-x divide-black-900/60 border-b-2 border-black-900/60 text-sm font-bold uppercase tracking-[0.04em]">
-                <th scope="col" className="px-4 py-3">
+                {/* Each heading has its own solid colour, with black or white text so it stays readable. */}
+                <th scope="col" className="bg-black-900 px-4 py-3 text-white">
                   Order No.
                 </th>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="bg-brand-yellow px-4 py-3 text-black-900">
                   Customer
                 </th>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="bg-brand-green px-4 py-3 text-white">
                   Items
                 </th>
-                <th scope="col" className="px-4 py-3 text-right">
+                <th scope="col" className="bg-brand-caramel px-4 py-3 text-right text-black-900">
                   Total
                 </th>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="bg-green-500 px-4 py-3 text-black-900">
                   Placed
                 </th>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="bg-brand-cream px-4 py-3 text-black-900">
                   Branch
                 </th>
-                <th scope="col" className="px-4 py-3 text-center">
+                <th scope="col" className="bg-black-500 px-4 py-3 text-center text-white">
                   Stage
                 </th>
-                <th scope="col" className="px-4 py-3 text-center">
+                <th scope="col" className="bg-black-900 px-4 py-3 text-center text-white">
                   <span className="sr-only">Details</span>
                 </th>
               </tr>

@@ -29,6 +29,7 @@ module.exports = {
           caramel: '#C98A2B', // hover and warning accents
           cream: '#F4EFD8', // soft card backgrounds
           offwhite: '#FAF8F3', // default page background
+          blue: '#0000FF', // full blue: the + button in the cart
         },
       },
       fontFamily: {

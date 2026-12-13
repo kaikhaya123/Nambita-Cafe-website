@@ -1,9 +1,11 @@
 // Order details page body: the order number, customer, what they ordered, the note, what they paid,
-// and a timeline of when it was placed, prepared, made ready and collected.
+// and a timeline of when it was placed, prepared, made ready and collected. Also the button that moves the
+// order to its next kitchen stage (Start Preparing / Mark Ready / Collected).
 
 import Link from 'next/link'
 import { ReportIcon, type ReportIconName } from '@/components/dashboard/analytics/ReportIcons'
 import StageBadge from '@/components/dashboard/history/StageBadge'
+import NextStageButton from '@/components/dashboard/orders/NextStageButton'
 import { formatDateTime, formatRand } from '@/lib/format'
 import { lineTotal } from '@/lib/menu-data'
 import { ticketNumber } from '@/lib/orders'
@@ -74,6 +76,9 @@ export default function OrderDetailsView({ order }: Readonly<{ order: OrderDetai
           <StageBadge stage={order.fulfillment_status} large />
         </div>
       </div>
+
+      {/* Moves the order to its next kitchen stage (only paid orders are on the kitchen board). */}
+      {order.status === 'paid' && <NextStageButton orderNumber={order.order_number} stage={order.fulfillment_status} />}
 
       {/* Customer, Timeline and Order fill the width: side by side on large screens, all the same height. */}
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">

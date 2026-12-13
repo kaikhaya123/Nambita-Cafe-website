@@ -139,9 +139,9 @@ Every file starts with a short comment saying what it does, so opening a file is
 
 ### The kitchen board
 
-`/dashboard` shows `components/dashboard/orders/OrdersBoard.tsx`. It checks `GET /api/staff/orders` every 5 seconds. Clicking a button calls `PATCH /api/staff/orders/<number>` to move the order to the next stage. Moving an order to **Ready** emails the customer.
+`/dashboard` shows `components/dashboard/orders/OrdersBoard.tsx`. It checks `GET /api/staff/orders` every 5 seconds.
 
-Each order shows a short number, **Order No. 005**, worked out from its real reference (`NC-2026-0005`) by `ticketNumber()` in `lib/orders.ts`. It counts 001 → 100 and then starts again. Tapping it opens the order's details page.
+Each order on the board shows only a short number, **Order No. 005**, worked out from its real reference (`NC-2026-0005`) by `ticketNumber()` in `lib/orders.ts`. It counts 001 → 100 and then starts again. Tapping it opens the order's details page, which shows everything else and has the button that moves it to the next stage (**Start Preparing → Mark Ready → Collected**, from `nextFulfillmentStep` in `lib/orders.ts`). The button (`components/dashboard/orders/NextStageButton.tsx`) calls `PATCH /api/staff/orders/<number>`, then goes back to the board. Moving an order to **Ready** emails the customer.
 
 ### Order history
 
