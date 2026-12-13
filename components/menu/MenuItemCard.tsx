@@ -64,10 +64,8 @@ export default function MenuItemCard({
               <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
             </svg>
           </span>
-          {/* In its own <span>: the button's `gap-1.5` sets the space between the + circle and the words.
-              A size up (`text-lg`, `sm:text-xl`) so the words look as strong as the +. They're already Teko's
-              boldest weight (700, from the shared `btn` style). `leading-none` keeps them centred in the button. */}
-          <span className="text-lg leading-none sm:text-xl">Add to Cart</span>
+          {/* In its own <span>: the button's `gap-1.5` sets the space between the + circle and the words. */}
+          <span>Add to Cart</span>
         </button>
       </div>
     </motion.div>

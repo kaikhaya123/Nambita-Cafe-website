@@ -202,7 +202,8 @@ export default function CartDrawer() {
                       <span>Promo discount</span>
                       <span className="tabular-nums">−R{promoDiscount.toFixed(2)}</span>
                     </div>
-                    <div className="mt-3 flex items-baseline justify-between border-t border-black/10 pt-3 font-dm-sans text-lg font-black tracking-[0.03em] text-black-900 sm:text-xl">
+                    {/* Subtotal, under a dashed "cut line" (border-dashed), like the tear-off line on a receipt. */}
+                    <div className="mt-3 flex items-baseline justify-between border-t-2 border-dashed border-black-900 pt-3 font-dm-sans text-lg font-black tracking-[0.03em] text-black-900 sm:text-xl">
                       <span>Subtotal</span>
                       <span className="tabular-nums">R{subtotal.toFixed(2)}</span>
                     </div>
