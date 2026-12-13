@@ -56,7 +56,7 @@ export default function MenuItemCard({
           type="button"
           onClick={() => onQuickAdd(item)}
           // `rounded-2xl` = the same corner radius as the card itself, so the button's corners echo the card's.
-          className="btn btn-sm flex w-full gap-1.5 rounded-2xl bg-brand-yellow text-black transition-opacity hover:opacity-85"
+          className="btn btn-sm flex w-full gap-1.5 rounded-2xl bg-brand-yellow px-2 sm:px-4 text-black transition-opacity hover:opacity-85"
         >
           {/* The + in a black circle. For strong contrast the + is white, large for the circle and drawn with thick lines (strokeWidth 4). */}
           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-black-900 text-white sm:h-6 sm:w-6">
@@ -64,8 +64,11 @@ export default function MenuItemCard({
               <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
             </svg>
           </span>
-          {/* In its own <span>: the button's `gap-1.5` sets the space between the + circle and the words. */}
-          <span>Add to Cart</span>
+          {/* In its own <span>: the button's `gap-1.5` sets the space between the + circle and the words.
+              On phones (two narrow cards side by side) the words are a size smaller (`text-sm`) and the button's
+              side padding is trimmed (`px-2`), so "+ Add to Cart" fits on one line. `whitespace-nowrap` stops it
+              wrapping. From `sm` up it's the normal size again. */}
+          <span className="whitespace-nowrap text-sm sm:text-base">Add to Cart</span>
         </button>
       </div>
     </motion.div>
