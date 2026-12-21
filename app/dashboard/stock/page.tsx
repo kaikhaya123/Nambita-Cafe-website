@@ -20,7 +20,7 @@ export default async function StockPage() {
       <main className="w-full space-y-6 px-4 py-8 sm:px-6">
         {/* Hidden on every screen size (large screens show the title in the header bar); kept for screen readers. */}
         <h1 className="sr-only">Stock List</h1>
-        <StockList today={todayInSouthAfrica()} />
+        <StockList today={todayInSouthAfrica()} branchId={session.branchId} />
       </main>
     </DashboardShell>
   )

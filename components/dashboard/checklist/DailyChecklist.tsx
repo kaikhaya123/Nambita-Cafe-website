@@ -23,13 +23,16 @@ interface Props {
   /** Today's date in South African time, as YYYY-MM-DD. */
   today: string
   staffName: string
+  /** The logged-in person's home branch (e.g. 'waterloo'), or null to let them pick. */
+  homeBranchId?: string | null
 }
 
-export default function DailyChecklist({ today, staffName }: Readonly<Props>) {
+export default function DailyChecklist({ today, staffName, homeBranchId }: Readonly<Props>) {
   return (
     <BranchDayPicker
       today={today}
       storagePrefix={STORAGE_PREFIX}
+      fixedBranchId={homeBranchId}
       // Two lines: "Daily Checklist" with "Operations" underneath.
       title={
         <>

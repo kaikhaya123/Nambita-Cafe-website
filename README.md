@@ -43,6 +43,7 @@ Run these in the Supabase **SQL Editor**, in this order:
 4. `supabase/migrations/004_staff_accounts.sql` creates the staff login accounts.
 5. `supabase/migrations/005_rate_limits.sql` switches on rate limiting (e.g. max checkouts per visitor). Until it's run, the site works but limits nothing.
 6. `supabase/migrations/006_checklist_photos.sql` switches on the "clean cafe" photos on the Daily Checklist (a private Storage bucket `checklist-photos` and a `checklist_photos` table). Until it's run, the checklist works but adding a photo shows an error.
+7. `supabase/migrations/007_staff_branches.sql` gives staff a home branch (e.g. Sinothando → Waterloo). Someone with a home branch always sees that branch on the Daily Checklist and Stock List, with no branch picker. Until it's run, everyone keeps the picker.
 
 In the Yoco dashboard, point the webhook at `https://<your-domain>/api/webhooks/yoco`.
 

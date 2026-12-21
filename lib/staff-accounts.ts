@@ -20,6 +20,8 @@ export interface StaffAccount {
   failed_attempts: number
   locked_until: string | null
   session_version: number
+  /** Their home branch (an id from lib/cafe-locations.ts), or null/missing if they can work at any branch. */
+  branch_id?: string | null
 }
 
 /** What the login and team pages may show — never hashes or secrets. */

@@ -1,4 +1,5 @@
 import { cookies } from 'next/headers'
+import { cafeLocationsById } from '@/lib/cafe-locations'
 import { getAccount, rolePassword, type StaffRole } from '@/lib/staff-accounts'
 import { secretFingerprint, signToken, verifyToken } from '@/lib/security/tokens'
 
@@ -27,6 +28,8 @@ export interface StaffSession {
   role: StaffRole
   /** Shown in the side menu's "Logged in as". */
   name: string
+  /** Their home branch id, or null if they can pick any branch on the checklist and stock list. */
+  branchId: string | null
 }
 
 /** `passwordKey` comes from currentPasswordKey(role) at the moment they log in. */
@@ -57,7 +60,9 @@ export async function getStaffSession(): Promise<StaffSession | null> {
     // Their role's shared password must still be the one they logged in with.
     const key = currentPasswordKey(account.role)
     if (!key || data.s !== key) return null
-    return { accountId: account.id, role: account.role, name: account.name }
+    // Only a branch that really exists counts (a typo in the database means "any branch").
+    const branchId = account.branch_id && cafeLocationsById[account.branch_id] ? account.branch_id : null
+    return { accountId: account.id, role: account.role, name: account.name, branchId }
   } catch (error) {
     console.error('Failed to load staff session', error)
     return null

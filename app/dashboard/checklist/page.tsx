@@ -18,7 +18,7 @@ export default async function ChecklistPage() {
   return (
     <DashboardShell role={session.role} staffName={session.name} persistentNav title="Daily Checklist">
       <main className="w-full space-y-6 px-4 py-8 sm:px-6">
-        <DailyChecklist today={todayInSouthAfrica()} staffName={session.name} />
+        <DailyChecklist today={todayInSouthAfrica()} staffName={session.name} homeBranchId={session.branchId} />
       </main>
     </DashboardShell>
   )

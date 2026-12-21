@@ -2,6 +2,7 @@
 
 // Top of the daily forms (checklist, stock list): a café icon and page title (top left) and a branch picker (top right).
 // The chosen branch is remembered on this device and shared by both forms.
+// Staff with a home branch (staff_accounts.branch_id) always get that branch, shown as text instead of a picker.
 
 import { useState } from 'react'
 import Image from 'next/image'
@@ -21,6 +22,8 @@ interface Props {
   hideCard?: boolean
   /** The page title, shown next to the café icon at the top left. */
   title?: React.ReactNode
+  /** The logged-in person's home branch. When set, the form always uses it and there's no picker. */
+  fixedBranchId?: string | null
 }
 
 export default function BranchDayPicker(props: Readonly<Props>) {
@@ -37,15 +40,19 @@ export default function BranchDayPicker(props: Readonly<Props>) {
   return <Picker {...props} />
 }
 
-function Picker({ today, storagePrefix, children, hideCard = false, title }: Readonly<Props>) {
-  const [branchId, setBranchId] = useState(() => {
+function Picker({ today, storagePrefix, children, hideCard = false, title, fixedBranchId }: Readonly<Props>) {
+  const [chosenBranchId, setChosenBranchId] = useState(() => {
     forgetOldDays(storagePrefix, today)
     const saved = window.localStorage.getItem(BRANCH_KEY)
     return cafeLocations.find((location) => location.id === saved)?.id ?? cafeLocations[0].id
   })
 
+  // A home branch wins over whatever was last chosen on this device.
+  const fixedBranch = cafeLocations.find((location) => location.id === fixedBranchId)
+  const branchId = fixedBranch?.id ?? chosenBranchId
+
   function changeBranch(id: string) {
-    setBranchId(id)
+    setChosenBranchId(id)
     window.localStorage.setItem(BRANCH_KEY, id)
   }
 
@@ -66,7 +73,13 @@ function Picker({ today, storagePrefix, children, hideCard = false, title }: Rea
           <label htmlFor="daily-branch" className="text-xs font-bold uppercase tracking-[0.08em] text-black-900/80">
             Branch
           </label>
-          {/* The browser's own arrow is hidden (appearance-none) and drawn here instead, with room around it. */}
+          {fixedBranch ? (
+            // Their home branch: shown, but not changeable.
+            <p id="daily-branch" className="rounded-lg border border-black-900/50 bg-black-100 px-4 py-2.5 text-base font-bold">
+              {fixedBranch.name}
+            </p>
+          ) : (
+          /* The browser's own arrow is hidden (appearance-none) and drawn here instead, with room around it. */
           <div className="relative">
             <select
               id="daily-branch"
@@ -91,6 +104,7 @@ function Picker({ today, storagePrefix, children, hideCard = false, title }: Rea
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
             </svg>
           </div>
+          )}
         </div>
       </div>
       {children(branchId)}

@@ -160,12 +160,15 @@ function exportDay(saved: SavedStock, date: string, branchId: string, groups: St
 interface Props {
   /** Today's date in South African time, as YYYY-MM-DD. */
   today: string
+  /** The logged-in person's home branch (e.g. 'waterloo'), or null to use the branch last chosen on this device. */
+  branchId: string | null
 }
 
-// No date or branch card on this page: it uses the branch last chosen on this device (on the Checklist page).
-export default function StockList({ today }: Readonly<Props>) {
+// No date or branch card on this page: it uses the person's home branch, or else the branch last chosen on this
+// device (on the Checklist page).
+export default function StockList({ today, branchId: homeBranchId }: Readonly<Props>) {
   return (
-    <BranchDayPicker today={today} storagePrefix={STORAGE_PREFIX} hideCard>
+    <BranchDayPicker today={today} storagePrefix={STORAGE_PREFIX} hideCard fixedBranchId={homeBranchId}>
       {(branchId) => {
         const storeKey = dailyKey(STORAGE_PREFIX, today, branchId)
         // The key makes React start a fresh stock list whenever the branch (or day) changes.
@@ -259,6 +262,11 @@ function StockDay({ storeKey, today, branchId }: Readonly<{ storeKey: string; to
 
   return (
     <div className="space-y-6">
+      {/* Which branch this stock list is for. */}
+      <p className="text-sm font-bold uppercase tracking-[0.08em] text-black-900/80">
+        Branch: <span className="text-black-900">{cafeLocationsById[branchId]?.name ?? branchId}</span>
+      </p>
+
       {/* Add stock item: a new item for the list, with its quantity today. */}
       {/* The title sits above the card, outside its border. */}
       <section aria-labelledby="add-stock-title" className="space-y-3">
