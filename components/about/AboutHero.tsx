@@ -50,8 +50,9 @@ export default function AboutHero() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30">
-        <SectionDivider />
+      {/* The wave takes this text colour (`currentColor`), so it matches the page background below it. */}
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 text-brand-offwhite">
+        <SectionDivider bottomColor="currentColor" backColor="currentColor" />
       </div>
     </section>
   )

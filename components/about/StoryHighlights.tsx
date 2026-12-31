@@ -23,7 +23,9 @@ const storyHighlights = [
   },
 ]
 
-// Clip-path wipe-up reveal on each highlight's media.
+// Clip-path wipe reveal on each highlight's media. The whole card (`article`) decides when it's on screen and passes
+// "hidden"/"visible" down to the media. The media can't check for itself: it starts fully clipped, so the browser
+// would never count it as on screen and it would stay hidden.
 export default function StoryHighlights() {
   return (
     <section className="bg-brand-offwhite px-5 pb-16 sm:px-8 md:px-10 md:pb-24">
@@ -31,8 +33,9 @@ export default function StoryHighlights() {
         {storyHighlights.map((item, index) => (
           <motion.article
             key={item.alt}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.1 }}
             className="space-y-5"
@@ -40,9 +43,7 @@ export default function StoryHighlights() {
             <div className="relative aspect-[4/5] sm:aspect-[3/4] md:aspect-[2/3] overflow-hidden rounded-lg bg-brand-green">
               <motion.div
                 className="absolute inset-0"
-                initial={{ clipPath: 'inset(0 0 100% 0)' }}
-                whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-                viewport={{ once: true, amount: 0.15 }}
+                variants={{ hidden: { clipPath: 'inset(0 0 100% 0)' }, visible: { clipPath: 'inset(0 0 0% 0)' } }}
                 transition={{ duration: 0.9, ease: pageEase, delay: 0.05 + index * 0.12 }}
               >
                 {item.image ? (
