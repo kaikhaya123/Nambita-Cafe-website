@@ -91,6 +91,30 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
+    title: 'Sandwiches',
+    items: [
+      {
+        id: 'cheesy-chicken-mayo-sandwich',
+        name: 'CHEESY CHICKEN & MAYO SANDWICH',
+        description: 'Toasted sandwich filled with chicken, creamy mayo and melted cheese.',
+        price: 45,
+        image: '/Images/IMG_8683.PNG', tint: '#f8eedd',
+      },
+    ],
+  },
+  {
+    title: 'Breakfast',
+    items: [
+      {
+        id: 'muesli',
+        name: 'MUESLI',
+        description: 'Crunchy muesli layered with creamy yoghurt and fresh berries.',
+        price: 45,
+        image: '/Images/IMG_8685.PNG', tint: '#f7ebe4',
+      },
+    ],
+  },
+  {
     title: 'Original Drinks',
     items: [
       { id: 'smoothie', name: 'SMOOTHIE', description: 'Freshly blended smoothie, cold and refreshing.', price: 55, image: '/Images/ChatGPT Image Jul 13, 2026, 04_12_00 PM-Photoroom.png', tint: '#eee4e1', cartImage: '/Images/cart/smoothie.png' },
@@ -98,6 +122,7 @@ export const menuSections: MenuSection[] = [
       { id: 'strawberry-refresher', name: 'STRAWBERRY REFRESHER', description: 'Sparkling strawberry drink served ice cold.', price: 25, image: '/Images/menu/strawberry-refresher.png', tint: '#f7e1e1', cartImage: '/Images/cart/strawberry-refresher.png' },
       { id: 'bubblegum-refresher', name: 'BUBBLEGUM REFRESHER', description: 'Sparkling bubblegum-flavoured drink served ice cold.', price: 25, image: '/Images/menu/bubblegum-refresher.png', tint: '#e0f5fa', cartImage: '/Images/cart/bubblegum-refresher.png' },
       { id: 'coke', name: 'COKE', description: 'Classic chilled coke served cold.', price: 15, image: '/Images/pngwing.com (1).png', tint: '#f7e4e6', cartImage: '/Images/cart/coke.png' },
+      { id: 'aquelle-still-water', name: 'AQUELLÉ STILL WATER', description: 'Chilled still spring water, 500ml.', price: 12, image: '/Images/Default-Product-Default-WF-null.jpg', tint: '#e3eef6' },
     ],
   },
   {
