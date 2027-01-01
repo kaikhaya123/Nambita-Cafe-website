@@ -123,6 +123,7 @@ export const menuSections: MenuSection[] = [
       { id: 'bubblegum-refresher', name: 'BUBBLEGUM REFRESHER', description: 'Sparkling bubblegum-flavoured drink served ice cold.', price: 25, image: '/Images/menu/bubblegum-refresher.png', tint: '#e0f5fa', cartImage: '/Images/cart/bubblegum-refresher.png' },
       { id: 'coke', name: 'COKE', description: 'Classic chilled coke served cold.', price: 15, image: '/Images/pngwing.com (1).png', tint: '#f7e4e6', cartImage: '/Images/cart/coke.png' },
       { id: 'aquelle-still-water', name: 'AQUELLÉ STILL WATER', description: 'Chilled still spring water, 500ml.', price: 12, image: '/Images/Default-Product-Default-WF-null.jpg', tint: '#e3eef6' },
+      { id: 'thirsti-sparkling-water', name: 'THIRSTI SPARKLING WATER', description: 'Chilled sparkling water, served cold.', price: 13, image: '/Images/silo-product-image-v2-31Mar2022-180133-6009880243020-Straight_on-16516-1103_400Wx400H.jpg', tint: '#e3eef6' },
     ],
   },
   {
